@@ -6,6 +6,7 @@ declare namespace Cypress {
     addOntologies(): Chainable<void>
     preloadSequenceOntology(): Chainable<void>
     loginAsGuest(): Chainable<void>
+    waitForApolloConfig(): Chainable<void>
     openLocalApollo(): Chainable<void>
     deleteAssemblies(): Chainable<void>
     selectFromTrackMenu(menuItemNameOrPath: string | string[]): Chainable<void>
