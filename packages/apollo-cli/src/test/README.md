@@ -34,9 +34,3 @@ Run only the tests whose names match a regular expression:
 ```sh
 yarn workspace @apollo-annotation/cli tsx --test-name-pattern='Print help|Feature get' src/test/test.ts
 ```
-
-## Run the Docker test
-
-```sh
-yarn workspace @apollo-annotation/cli tsx src/test/test_docker.ts
-```
