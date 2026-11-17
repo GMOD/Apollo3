@@ -14,6 +14,7 @@ import type { CSSProperties } from 'react'
 
 import {
   type Edge,
+  baseUnderMouse,
   getContextMenuItemsForFeature,
   getDraggedEdgeLocation,
   getLocationChangesProblem,
@@ -26,7 +27,7 @@ import {
   setCanvasSize,
 } from '../../util'
 import { isMouseOnFeatureEdge } from '../glyphs/util'
-import type { CanvasMouseEvent } from '../types'
+import type { CanvasMouseEvent, CanvasPointerEvent } from '../types'
 
 import { renderingModelFactory } from './rendering'
 
@@ -55,9 +56,8 @@ export function getMousePosition(
   const x = clientX - left
   const y = clientY - top
   const pxToBpResult = lgv.pxToBp(x)
-  const { coord, index: regionNumber, assemblyName, refName } = pxToBpResult
-  // pxToBp's `coord` is 1-based, but Apollo feature coordinates are 0-based
-  const bp = coord - 1
+  const { index: regionNumber, assemblyName, refName } = pxToBpResult
+  const bp = baseUnderMouse(pxToBpResult)
   const edgeBp = nearestBaseBoundary(pxToBpResult)
   return { x, y, assemblyName, refName, bp, edgeBp, regionNumber }
 }
@@ -190,7 +190,7 @@ export function mouseEventsModelFactory(
             current: mousePosition,
             feature,
             edge,
-            shrinkParent,
+            shrinkParent: shrinkParent as boolean,
           }
         },
         endDrag() {
@@ -208,7 +208,7 @@ export function mouseEventsModelFactory(
           ) {
             const { displayedRegions } = self.lgv
             const region = displayedRegions[start.regionNumber]
-            const assembly = self.getAssemblyId(region.assemblyName) as string
+            const assembly = self.getAssemblyId(region.assemblyName)
             const changes = getPropagatedLocationChanges(
               feature,
               draggedEdgeLocation,
@@ -255,7 +255,7 @@ export function mouseEventsModelFactory(
       }
     })
     .actions((self) => ({
-      onMouseDown(event: CanvasMouseEvent) {
+      onMouseDown(event: CanvasPointerEvent) {
         const mousePosition = self.getMousePosition(event)
         const features = self.getFeaturesAtMousePosition(mousePosition)
         for (const feature of features.toReversed()) {
@@ -265,6 +265,7 @@ export function mouseEventsModelFactory(
             const edge = isMouseOnFeatureEdge(mousePosition, feature, self)
             if (edge) {
               event.stopPropagation()
+              event.currentTarget.setPointerCapture(event.pointerId)
               self.startDrag(mousePosition, feature, edge, true)
               return
             }

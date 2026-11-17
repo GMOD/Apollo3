@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals'
 
-import { strandFromAlignment } from './annotationFromPileup'
+import { strandFromAlignment } from './annotationFromAlignmentRead'
 
 describe('strandFromAlignment', () => {
   it('reads the minimap2 ts tag relative to the read', () => {
