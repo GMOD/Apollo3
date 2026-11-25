@@ -218,9 +218,11 @@ async function streamToBlob(stream: ReadableStream<string>): Promise<Blob> {
 async function* getFeaturesForAssembly(assemblyName: string) {
   const db = await openDb(assemblyName, [])
   for (const storeName of db.objectStoreNames) {
-    const tx = db.transaction(storeName)
-    for await (const cursor of tx.store.iterate()) {
-      yield cursor.value
+    if (storeName.startsWith('features-')) {
+      const tx = db.transaction(storeName)
+      for await (const cursor of tx.store.iterate()) {
+        yield cursor.value
+      }
     }
   }
   db.close()
