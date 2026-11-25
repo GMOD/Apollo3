@@ -12,6 +12,7 @@ import {
 } from './releasePosts.js'
 
 import { marked } from 'marked'
+import { format } from 'prettier'
 import { compare, major, prerelease, valid } from 'semver'
 import yargs from 'yargs/yargs'
 
@@ -203,6 +204,7 @@ function convertAdmonitions(markdown: string, style: 'github' | 'plain') {
       ) => {
         const type = alertTypes[kind.toLowerCase()] ?? 'NOTE'
         const title = (bracketTitle ?? spaceTitle)?.trim()
+        content = content.replace(/^\n+/, '')
         const lines =
           style === 'github'
             ? [`[!${type}]`, ...(title ? [`**${title}**`, ''] : [])]
@@ -215,6 +217,23 @@ function convertAdmonitions(markdown: string, style: 'github' | 'plain') {
       },
     ),
   )
+}
+
+/**
+ * Join hard-wrapped lines in paragraphs, list items, etc. GitHub release notes
+ * treat every newline as a line break, so the post's wrapping would otherwise
+ * show up as ragged lines. Docusaurus admonition fences get their own
+ * paragraphs so they aren't joined to the text around them.
+ */
+async function unwrap(markdown: string) {
+  const spaced = outsideCode(markdown, (s) =>
+    s.replaceAll(/^(:::.*)$/gm, '\n$1\n'),
+  )
+  const formatted = await format(spaced, {
+    parser: 'markdown',
+    proseWrap: 'never',
+  })
+  return formatted.trim()
 }
 
 function requirePost(version: string) {
@@ -291,15 +310,15 @@ ${changes}
   console.error('![Description](screenshot.png)')
 }
 
-function githubNotes(post: ReleasePost, ref: string) {
+async function githubNotes(post: ReleasePost, ref: string) {
   const { title, body } = parsePost(post)
-  let notes = convertAdmonitions(body, 'github')
+  let notes = convertAdmonitions(await unwrap(body), 'github')
   notes = absoluteUrls(notes, post, ref)
   notes = `_This post is also on the [Apollo blog](${post.url})._\n\n${notes}\n`
   return { title, notes }
 }
 
-function github(
+async function github(
   version: string,
   ref: string | undefined,
   create: boolean,
@@ -337,7 +356,7 @@ function github(
     return
   }
 
-  const { title, notes } = githubNotes(post, ref ?? tag)
+  const { title, notes } = await githubNotes(post, ref ?? tag)
   if (!create) {
     process.stdout.write(`# ${title}\n\n${notes}`)
     return
@@ -468,8 +487,8 @@ await yargs(process.argv.slice(2))
           default: false,
         },
       }),
-    (argv) => {
-      github(argv.release, argv.ref, argv.create, argv.draft)
+    async (argv) => {
+      await github(argv.release, argv.ref, argv.create, argv.draft)
     },
   )
   .command(

@@ -87,6 +87,27 @@ jobs:
             echo "version=latest" >> "$GITHUB_OUTPUT"
           fi
 
+      # `npm publish` can return before the new version is installable, so wait
+      # for the registry to serve it before building the image that installs it
+      - name: Wait for CLI version to be available on npm
+        if: steps.cli-version.outputs.version != 'latest'
+        env:
+          VERSION: ${{ steps.cli-version.outputs.version }}
+        run: |
+          url="https://registry.npmjs.org/@apollo-annotation%2fcli/${VERSION}"
+          for attempt in $(seq 1 60); do
+            status=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+              --header 'Cache-Control: no-cache' "$url")
+            if [[ "$status" == 200 ]]; then
+              echo "@apollo-annotation/cli@${VERSION} is available"
+              exit 0
+            fi
+            echo "Attempt ${attempt}: got ${status}, waiting for @apollo-annotation/cli@${VERSION}"
+            sleep 10
+          done
+          echo "Timed out waiting for @apollo-annotation/cli@${VERSION} on npm"
+          exit 1
+
       # Release (`latest`) images are built without the registry layer cache
       - name: Build and push CLI image by digest
         id: build-cli
