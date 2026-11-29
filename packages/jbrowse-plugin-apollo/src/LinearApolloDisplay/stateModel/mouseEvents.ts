@@ -28,7 +28,7 @@ import {
 } from '../../util'
 import { extendFeatureContextMenuItems } from '../../util/extendFeatureContextMenuItems'
 import { isMouseOnFeatureEdge } from '../glyphs/util'
-import type { CanvasMouseEvent } from '../types'
+import type { CanvasMouseEvent, CanvasPointerEvent } from '../types'
 
 import { renderingModelFactory } from './rendering'
 
@@ -268,7 +268,7 @@ export function mouseEventsModelFactory(
       }
     })
     .actions((self) => ({
-      onMouseDown(event: CanvasMouseEvent) {
+      onMouseDown(event: CanvasPointerEvent) {
         const mousePosition = self.getMousePosition(event)
         const features = self.getFeaturesAtMousePosition(mousePosition)
         for (const feature of features.toReversed()) {
@@ -278,6 +278,7 @@ export function mouseEventsModelFactory(
             const edge = isMouseOnFeatureEdge(mousePosition, feature, self)
             if (edge) {
               event.stopPropagation()
+              event.currentTarget.setPointerCapture(event.pointerId)
               self.startDrag(mousePosition, feature, edge, true)
               return
             }
