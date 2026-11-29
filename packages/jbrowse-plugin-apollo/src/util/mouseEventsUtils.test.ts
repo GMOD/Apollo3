@@ -14,6 +14,7 @@ import { changeHandlers } from '../session/changeHandlers'
 
 import {
   type Edge,
+  getEdgeDragReadout,
   getLocationChangesProblem,
   getPropagatedLocationChanges,
 } from './mouseEventsUtils'
@@ -438,5 +439,37 @@ describe('edge drag problems', () => {
     expect(problem(features, 'exon1', 3, 'max')).toBe(
       'the CDS would have no bases left',
     )
+  })
+})
+
+describe('getEdgeDragReadout', () => {
+  it('gives the old and new edge coordinates 1-based', () => {
+    const features = indexFeatures(createGene())
+    const exon = getFeature(features, 'exon6')
+    const drag = { feature: exon, shrinkParent: true }
+    expect(
+      getEdgeDragReadout({ ...drag, edge: 'min', current: { edgeBp: 13 } }),
+    ).toEqual(['exon start: 13 → 14'])
+    expect(
+      getEdgeDragReadout({ ...drag, edge: 'max', current: { edgeBp: 17 } }),
+    ).toEqual(['exon end: 15 → 17'])
+    expect(
+      getEdgeDragReadout({ ...drag, edge: 'max', current: { edgeBp: 15 } }),
+    ).toEqual(['exon end: 15 → 15'])
+  })
+
+  it('says why the edge will not move', () => {
+    const features = indexFeatures(createGene())
+    expect(
+      getEdgeDragReadout({
+        feature: getFeature(features, 'exon6'),
+        edge: 'max',
+        current: { edgeBp: 23 },
+        shrinkParent: true,
+      }),
+    ).toEqual([
+      'exon end: 15 → 23',
+      'Will not move: the exon would come within 2 bp of the neighbouring exon',
+    ])
   })
 })

@@ -5,6 +5,7 @@
 import { observer } from 'mobx-react'
 import React, { useCallback, useState } from 'react'
 
+import { EdgeDragReadout } from '../../components/EdgeDragReadout'
 import { type Coord, useStyles } from '../../util/displayUtils'
 import type { LinearApolloDisplay as LinearApolloDisplayI } from '../stateModel'
 
@@ -65,11 +66,18 @@ export const OverlayCanvas = observer(function OverlayCanvas(
         style={{ cursor: cursor ?? 'default' }}
         data-testid="overlayCanvas"
       />
-      <LinearApolloDisplayTooltip
-        mouseCooordinate={mouseCoord}
-        session={session}
-        dragging={Boolean(apolloDragging)}
-      />
+      {apolloDragging && mouseCoord ? (
+        <EdgeDragReadout
+          drag={apolloDragging}
+          mouseCoordinate={mouseCoord}
+          session={session}
+        />
+      ) : (
+        <LinearApolloDisplayTooltip
+          mouseCooordinate={mouseCoord}
+          session={session}
+        />
+      )}
     </>
   )
 })

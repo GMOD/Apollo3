@@ -8,16 +8,15 @@ import type { Coord } from '../../util/displayUtils'
 interface LinearApolloDisplayProps {
   mouseCooordinate: Coord | undefined
   session: ApolloSessionModel
-  dragging: boolean
 }
 
 export const Tooltip = observer(function Tooltip(
   props: LinearApolloDisplayProps,
 ) {
-  const { mouseCooordinate, session, dragging } = props
+  const { mouseCooordinate, session } = props
   const { apolloHoveredFeature } = session
 
-  if (!(mouseCooordinate && apolloHoveredFeature) || dragging) {
+  if (!(mouseCooordinate && apolloHoveredFeature)) {
     return
   }
   const [x, y] = mouseCooordinate

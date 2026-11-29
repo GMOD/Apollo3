@@ -243,6 +243,46 @@ export function getLocationChangesProblem(
     .at(0)
 }
 
+export interface EdgeDrag {
+  feature: AnnotationFeature
+  edge: Edge
+  current: { edgeBp: number }
+  shrinkParent: boolean
+}
+
+/**
+ * What to show while a feature edge is dragged: where the edge would land,
+ * 1-based as the exon table shows it, and why it won't move there if it won't
+ */
+export function getEdgeDragReadout(
+  { current, edge, feature, shrinkParent }: EdgeDrag,
+  session?: ApolloSessionModel,
+) {
+  const oldLocation = feature[edge]
+  const newLocation = current.edgeBp
+  const oneBased = (location: number) =>
+    edge === 'min' ? location + 1 : location
+  const problem =
+    newLocation === oldLocation
+      ? undefined
+      : getLocationChangesProblem(
+          feature,
+          getPropagatedLocationChanges(
+            feature,
+            newLocation,
+            edge,
+            shrinkParent,
+            session,
+          ),
+          edge,
+          session,
+        )
+  return [
+    `${feature.type} ${edge === 'min' ? 'start' : 'end'}: ${oneBased(oldLocation)} → ${oneBased(newLocation)}`,
+    ...(problem ? [`Will not move: ${problem}`] : []),
+  ]
+}
+
 /** extended information about the position of the mouse on the canvas, including the refName, bp, and displayedRegion number */
 export interface MousePosition {
   x: number
