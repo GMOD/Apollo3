@@ -6,7 +6,7 @@ import {
 import type PluginManager from '@jbrowse/core/PluginManager'
 import type { AnyConfigurationSchemaType } from '@jbrowse/core/configuration'
 import type { MenuItem } from '@jbrowse/core/ui'
-import { getFrame } from '@jbrowse/core/util'
+import { getFrame, getSession } from '@jbrowse/core/util'
 import { type Instance, addDisposer, cast } from '@jbrowse/mobx-state-tree'
 import { autorun } from 'mobx'
 import type { CSSProperties } from 'react'
@@ -15,6 +15,7 @@ import {
   type Edge,
   type MousePosition,
   type MousePositionWithFeature,
+  getLocationChangesProblem,
   getMousePosition,
   getPropagatedLocationChanges,
   isMousePositionWithFeature,
@@ -206,29 +207,39 @@ export function mouseEventsModelFactory(
             self.session,
           )
 
-          const change: LocationEndChange | LocationStartChange =
-            edge === 'max'
-              ? new LocationEndChange({
-                  typeName: 'LocationEndChange',
-                  changedIds: changes.map((c) => c.featureId),
-                  changes: changes.map((c) => ({
-                    featureId: c.featureId,
-                    oldEnd: c.oldLocation,
-                    newEnd: c.newLocation,
-                  })),
-                  assembly,
-                })
-              : new LocationStartChange({
-                  typeName: 'LocationStartChange',
-                  changedIds: changes.map((c) => c.featureId),
-                  changes: changes.map((c) => ({
-                    featureId: c.featureId,
-                    oldStart: c.oldLocation,
-                    newStart: c.newLocation,
-                  })),
-                  assembly,
-                })
-          void self.changeManager.submit(change)
+          const problem = getLocationChangesProblem(
+            feature,
+            changes,
+            edge,
+            self.session,
+          )
+          if (problem) {
+            getSession(self).notify(`Edge not moved: ${problem}`, 'warning')
+          } else {
+            const change: LocationEndChange | LocationStartChange =
+              edge === 'max'
+                ? new LocationEndChange({
+                    typeName: 'LocationEndChange',
+                    changedIds: changes.map((c) => c.featureId),
+                    changes: changes.map((c) => ({
+                      featureId: c.featureId,
+                      oldEnd: c.oldLocation,
+                      newEnd: c.newLocation,
+                    })),
+                    assembly,
+                  })
+                : new LocationStartChange({
+                    typeName: 'LocationStartChange',
+                    changedIds: changes.map((c) => c.featureId),
+                    changes: changes.map((c) => ({
+                      featureId: c.featureId,
+                      oldStart: c.oldLocation,
+                      newStart: c.newLocation,
+                    })),
+                    assembly,
+                  })
+            void self.changeManager.submit(change)
+          }
         }
       },
     }))

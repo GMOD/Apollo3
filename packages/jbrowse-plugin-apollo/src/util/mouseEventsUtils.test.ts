@@ -12,7 +12,11 @@ import { describe, expect, it } from '@jest/globals'
 import type { ApolloSessionModel } from '../session'
 import { changeHandlers } from '../session/changeHandlers'
 
-import { getPropagatedLocationChanges } from './mouseEventsUtils'
+import {
+  type Edge,
+  getLocationChangesProblem,
+  getPropagatedLocationChanges,
+} from './mouseEventsUtils'
 
 function createGene(strand: 1 | -1 = 1) {
   const feature = (_id: string, type: string, min: number, max: number) => ({
@@ -380,5 +384,59 @@ describe('exon boundary propagation', () => {
         session,
       ).map((c) => c.featureId),
     ).toEqual(['exon2', 'cds1', 'mrna02'])
+  })
+})
+
+function problem(
+  features: Map<string, AnnotationFeature>,
+  id: string,
+  newLocation: number,
+  edge: Edge,
+) {
+  const feature = getFeature(features, id)
+  const changes = getPropagatedLocationChanges(feature, newLocation, edge, true)
+  return getLocationChangesProblem(feature, changes, edge)
+}
+
+describe('edge drag problems', () => {
+  it('accepts an exon edge that keeps 2 bp from the neighbouring exon', () => {
+    const features = indexFeatures(createGene())
+    expect(problem(features, 'exon2', 17, 'min')).toBeUndefined()
+    expect(problem(features, 'exon1', 9, 'max')).toBeUndefined()
+    expect(problem(features, 'exon6', 13, 'min')).toBeUndefined()
+  })
+
+  it('refuses an exon edge within 2 bp of or past the neighbouring exon', () => {
+    const features = indexFeatures(createGene())
+    const crowded = 'the exon would come within 2 bp of the neighbouring exon'
+    expect(problem(features, 'exon2', 16, 'min')).toBe(crowded)
+    expect(problem(features, 'exon6', 11, 'min')).toBe(crowded)
+    expect(problem(features, 'exon1', 11, 'max')).toBe(crowded)
+    expect(problem(features, 'exon1', 20, 'max')).toBe(crowded)
+  })
+
+  it('refuses an exon extended by its CDS into the neighbouring exon', () => {
+    const features = indexFeatures(createGene())
+    getFeature(features, 'cds1').setMin(13)
+    expect(problem(features, 'cds1', 9, 'min')).toBe(
+      'the exon would come within 2 bp of the neighbouring exon',
+    )
+  })
+
+  it('refuses an edge dragged past the other edge of its feature', () => {
+    const features = indexFeatures(createGene())
+    expect(problem(features, 'exon6', 15, 'min')).toBe(
+      'the exon would have no bases left',
+    )
+  })
+
+  it('refuses an exon edge that would leave its CDS with no bases', () => {
+    const features = indexFeatures(createGene())
+    const cds = getFeature(features, 'cds1')
+    cds.setMin(4)
+    cds.setMax(8)
+    expect(problem(features, 'exon1', 3, 'max')).toBe(
+      'the CDS would have no bases left',
+    )
   })
 })

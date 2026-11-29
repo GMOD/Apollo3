@@ -183,6 +183,66 @@ export function getPropagatedLocationChanges(
   return expandFeatures(feature, newLocation, edge, session)
 }
 
+function featuresById(
+  feature: AnnotationFeature,
+): Map<string, AnnotationFeature> {
+  return new Map([
+    [feature._id, feature],
+    ...[...(feature.children?.values() ?? [])].flatMap((child) => [
+      ...featuresById(child),
+    ]),
+  ])
+}
+
+function locationProblems(
+  feature: AnnotationFeature,
+  newLocation: number,
+  edge: Edge,
+  session?: ApolloSessionModel,
+) {
+  const collapses =
+    edge === 'min' ? newLocation >= feature.max : newLocation <= feature.min
+  const neighbouringExons = isExon(feature, session)
+    ? [...(feature.parent?.children?.values() ?? [])].filter(
+        (sibling) =>
+          isExon(sibling, session) &&
+          (edge === 'min'
+            ? sibling.max <= feature.min
+            : sibling.min >= feature.max),
+      )
+    : []
+  const crowdsNeighbour = neighbouringExons.some((exon) =>
+    edge === 'min' ? newLocation < exon.max + 2 : newLocation > exon.min - 2,
+  )
+  return [
+    ...(collapses ? [`the ${feature.type} would have no bases left`] : []),
+    ...(crowdsNeighbour
+      ? [`the ${feature.type} would come within 2 bp of the neighbouring exon`]
+      : []),
+  ]
+}
+
+/**
+ * Why a set of location changes from `getPropagatedLocationChanges()` should
+ * not be applied, checked the way the transcript's exon table checks an edit
+ */
+export function getLocationChangesProblem(
+  feature: AnnotationFeature,
+  changes: LocationChange[],
+  edge: Edge,
+  session?: ApolloSessionModel,
+) {
+  const features = featuresById(feature.topLevelFeature)
+  return changes
+    .flatMap(({ featureId, newLocation }) => {
+      const changed = features.get(featureId)
+      return changed
+        ? locationProblems(changed, newLocation, edge, session)
+        : []
+    })
+    .at(0)
+}
+
 /** extended information about the position of the mouse on the canvas, including the refName, bp, and displayedRegion number */
 export interface MousePosition {
   x: number
