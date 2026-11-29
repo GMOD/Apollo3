@@ -458,6 +458,17 @@ describe('getEdgeDragReadout', () => {
     ).toEqual(['exon end: 15 → 15'])
   })
 
+  it('calls the 5′ edge of a reverse-strand feature its start', () => {
+    const features = indexFeatures(createGene(-1))
+    const drag = { feature: getFeature(features, 'exon6'), shrinkParent: true }
+    expect(
+      getEdgeDragReadout({ ...drag, edge: 'max', current: { edgeBp: 17 } }),
+    ).toEqual(['exon start: 15 → 17'])
+    expect(
+      getEdgeDragReadout({ ...drag, edge: 'min', current: { edgeBp: 13 } }),
+    ).toEqual(['exon end: 13 → 14'])
+  })
+
   it('says why the edge will not move', () => {
     const features = indexFeatures(createGene())
     expect(

@@ -277,8 +277,9 @@ export function getEdgeDragReadout(
           edge,
           session,
         )
+  const isFivePrime = (edge === 'min') === (feature.strand !== -1)
   return [
-    `${feature.type} ${edge === 'min' ? 'start' : 'end'}: ${oneBased(oldLocation)} → ${oneBased(newLocation)}`,
+    `${feature.type} ${isFivePrime ? 'start' : 'end'}: ${oneBased(oldLocation)} → ${oneBased(newLocation)}`,
     ...(problem ? [`Will not move: ${problem}`] : []),
   ]
 }
