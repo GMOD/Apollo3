@@ -626,7 +626,7 @@ export const TranscriptWidgetEditLocation = observer(
       return [
         {
           spliceSite,
-          color: spliceSite === 'AG' ? 'green' : 'red',
+          color: spliceSite === 'AG' ? 'success' : 'error',
         },
       ]
     }
@@ -652,7 +652,7 @@ export const TranscriptWidgetEditLocation = observer(
       return [
         {
           spliceSite,
-          color: spliceSite === 'GT' ? 'green' : 'red',
+          color: spliceSite === 'GT' ? 'success' : 'error',
         },
       ]
     }

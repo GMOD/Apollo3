@@ -330,7 +330,7 @@ function Option(props: {
     .map((match) => {
       return (
         <React.Fragment key={`option-${match.term.id}-${match.str}`}>
-          <Typography component="dt" variant="body2" color="text.secondary">
+          <Typography component="dt" variant="body2" color="textSecondary">
             {match.field.displayName}
           </Typography>
           <dd>
