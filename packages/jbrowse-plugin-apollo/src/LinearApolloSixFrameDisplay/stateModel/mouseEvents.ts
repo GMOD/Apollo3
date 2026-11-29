@@ -190,48 +190,46 @@ export function mouseEventsModelFactory(
         }
         const { current, edge, feature, start, shrinkParent } =
           self.apolloDragging
-        // don't do anything if it was only dragged a tiny bit
-        if (Math.abs(current.x - start.x) <= 4) {
-          self.setDragging()
-          self.setCursor()
-          return
-        }
-        const { displayedRegions } = self.lgv
-        const region = displayedRegions[start.regionNumber]
-        const assembly = self.getAssemblyId(region.assemblyName) as string
-        const changes = getPropagatedLocationChanges(
-          feature,
-          current.edgeBp,
-          edge,
-          shrinkParent,
-          self.session,
-        )
-
-        const change: LocationEndChange | LocationStartChange =
-          edge === 'max'
-            ? new LocationEndChange({
-                typeName: 'LocationEndChange',
-                changedIds: changes.map((c) => c.featureId),
-                changes: changes.map((c) => ({
-                  featureId: c.featureId,
-                  oldEnd: c.oldLocation,
-                  newEnd: c.newLocation,
-                })),
-                assembly,
-              })
-            : new LocationStartChange({
-                typeName: 'LocationStartChange',
-                changedIds: changes.map((c) => c.featureId),
-                changes: changes.map((c) => ({
-                  featureId: c.featureId,
-                  oldStart: c.oldLocation,
-                  newStart: c.newLocation,
-                })),
-                assembly,
-              })
-        void self.changeManager.submit(change)
         self.setDragging()
         self.setCursor()
+        const movedEdge =
+          Math.abs(current.x - start.x) > 4 && current.edgeBp !== feature[edge]
+        if (movedEdge) {
+          const { displayedRegions } = self.lgv
+          const region = displayedRegions[start.regionNumber]
+          const assembly = self.getAssemblyId(region.assemblyName) as string
+          const changes = getPropagatedLocationChanges(
+            feature,
+            current.edgeBp,
+            edge,
+            shrinkParent,
+            self.session,
+          )
+
+          const change: LocationEndChange | LocationStartChange =
+            edge === 'max'
+              ? new LocationEndChange({
+                  typeName: 'LocationEndChange',
+                  changedIds: changes.map((c) => c.featureId),
+                  changes: changes.map((c) => ({
+                    featureId: c.featureId,
+                    oldEnd: c.oldLocation,
+                    newEnd: c.newLocation,
+                  })),
+                  assembly,
+                })
+              : new LocationStartChange({
+                  typeName: 'LocationStartChange',
+                  changedIds: changes.map((c) => c.featureId),
+                  changes: changes.map((c) => ({
+                    featureId: c.featureId,
+                    oldStart: c.oldLocation,
+                    newStart: c.newLocation,
+                  })),
+                  assembly,
+                })
+          void self.changeManager.submit(change)
+        }
       },
     }))
     .actions((self) => ({
