@@ -239,7 +239,7 @@ describe('Different ways of editing features', () => {
       if (!startPx || !endPx) {
         throw new Error('Drag coordinates are outside view')
       }
-      // Mousedown just inside the feature's start edge (within the 4px edge
+      // Press just inside the feature's start edge (within the 4px edge
       // tolerance), since exactly on the boundary floating-point error can
       // put the mouse on the base before the feature. Then drag to the base
       // boundary at 9450; dragged edges snap to the nearest base boundary.
