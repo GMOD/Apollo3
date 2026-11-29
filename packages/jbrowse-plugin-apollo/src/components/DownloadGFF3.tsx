@@ -198,7 +198,9 @@ async function downloadAssemblyGFF3(assemblyName: string) {
     const writable = await handle.createWritable()
     await stream.pipeTo(writable)
   } catch {
-    const blob = await new Response(stream).blob()
+    const blob = await new Response(
+      stream.pipeThrough(new TextEncoderStream()),
+    ).blob()
     saveAs(blob, fileName)
   }
 }
