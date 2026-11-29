@@ -171,7 +171,7 @@ export const LinearApolloSixFrameDisplay = observer(
                   setMouseCoord(undefined)
                   onMouseLeave(...args)
                 }}
-                onMouseDown={onMouseDown}
+                onPointerDown={onMouseDown}
                 onMouseUp={onMouseUp}
                 className={classes.canvas}
                 style={{ cursor: cursor ?? 'default' }}
