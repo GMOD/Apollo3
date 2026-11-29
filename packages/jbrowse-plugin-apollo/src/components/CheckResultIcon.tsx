@@ -43,8 +43,7 @@ const CheckResultIconContent = memo(function CheckResultIconContent({
  * Re-dispatch a mouse event that hit the icon on the display's overlay canvas.
  * Icons are often drawn right on top of a feature edge (e.g. a splice site
  * warning at the end of an exon), and without this the icon would swallow the
- * events the canvas needs to show the resize cursor and start dragging that
- * edge.
+ * events the canvas needs to show the resize cursor over that edge.
  */
 function forwardMouseEvent(
   event: React.MouseEvent,
