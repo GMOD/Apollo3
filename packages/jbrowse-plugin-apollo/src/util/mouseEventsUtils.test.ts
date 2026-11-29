@@ -285,3 +285,100 @@ describe('CDS boundary propagation', () => {
     ).toEqual(['cds1', 'mrna02'])
   })
 })
+
+describe('exon boundary propagation', () => {
+  it.each([1, -1] as const)(
+    'moves the CDS start with an exon start dragged past it on strand %s',
+    async (strand) => {
+      const gene = createGene(strand)
+      const original = getSnapshot(gene)
+      const features = indexFeatures(gene)
+      const changes = getPropagatedLocationChanges(
+        getFeature(features, 'exon1'),
+        5,
+        'min',
+        true,
+      )
+      expect(changes).toEqual([
+        { featureId: 'exon1', oldLocation: 2, newLocation: 5 },
+        { featureId: 'cds1', oldLocation: 3, newLocation: 5 },
+        { featureId: 'mrna02', oldLocation: 2, newLocation: 5 },
+        { featureId: 'gene02', oldLocation: 2, newLocation: 4 },
+      ])
+      const change = new LocationStartChange({
+        typeName: 'LocationStartChange',
+        assembly: 'assembly',
+        changedIds: changes.map((c) => c.featureId),
+        changes: changes.map((c) => ({
+          featureId: c.featureId,
+          oldStart: c.oldLocation,
+          newStart: c.newLocation,
+        })),
+      })
+      const store = {
+        getFeature: (id: string) => features.get(id),
+      } as Parameters<typeof changeHandlers.LocationStartChange>[0]
+      await changeHandlers.LocationStartChange(store, change)
+      expect(getFeature(features, 'cds1').min).toBe(5)
+      await changeHandlers.LocationStartChange(store, change.getInverse())
+      expect(getSnapshot(gene)).toEqual(original)
+    },
+  )
+
+  it('moves the CDS end with an exon end dragged past it', () => {
+    const features = indexFeatures(createGene())
+    expect(
+      getPropagatedLocationChanges(
+        getFeature(features, 'exon2'),
+        25,
+        'max',
+        true,
+      ),
+    ).toEqual([
+      { featureId: 'exon2', oldLocation: 28, newLocation: 25 },
+      { featureId: 'cds1', oldLocation: 26, newLocation: 25 },
+      { featureId: 'mrna02', oldLocation: 28, newLocation: 25 },
+    ])
+  })
+
+  it('leaves the CDS alone when the exon edge stops at or before it', () => {
+    const features = indexFeatures(createGene())
+    expect(
+      getPropagatedLocationChanges(
+        getFeature(features, 'exon1'),
+        3,
+        'min',
+        true,
+      ).map((c) => c.featureId),
+    ).toEqual(['exon1', 'mrna02', 'gene02'])
+    expect(
+      getPropagatedLocationChanges(
+        getFeature(features, 'exon6'),
+        13,
+        'min',
+        true,
+      ),
+    ).toEqual([{ featureId: 'exon6', oldLocation: 12, newLocation: 13 }])
+  })
+
+  it('recognizes an ontology-equivalent CDS', () => {
+    const features = indexFeatures(createGene())
+    getFeature(features, 'cds1').setType('coding_exon')
+    const ontology = {
+      isTypeOf: (type: string, parent: string) =>
+        type === parent || (type === 'coding_exon' && parent === 'CDS'),
+    }
+    const session = {
+      apolloDataStore: { ontologyManager: { featureTypeOntology: ontology } },
+    } as ApolloSessionModel
+    expect(
+      getPropagatedLocationChanges(
+        getFeature(features, 'exon2'),
+        25,
+        'max',
+        true,
+        session,
+      ).map((c) => c.featureId),
+    ).toEqual(['exon2', 'cds1', 'mrna02'])
+  })
+})
