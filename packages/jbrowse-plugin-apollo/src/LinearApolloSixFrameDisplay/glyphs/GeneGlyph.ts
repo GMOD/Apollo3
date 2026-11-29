@@ -457,11 +457,16 @@ function drawDragPreview(
     coord: feature[edge],
     regionNumber: start.regionNumber,
   })
-  if (!featureEdgePxInfo) {
+  const currentPxInfo = lgv.bpToPx({
+    refName: start.refName,
+    coord: current.edgeBp,
+    regionNumber: start.regionNumber,
+  })
+  if (!(featureEdgePxInfo && currentPxInfo)) {
     return
   }
   const featureEdgePx = Math.round(featureEdgePxInfo.offsetPx - offsetPx)
-  const currentPx = Math.round(current.x)
+  const currentPx = Math.round(currentPxInfo.offsetPx - offsetPx)
   const rectX = Math.min(currentPx, featureEdgePx)
   const rectY = row * apolloRowHeight
   const rectWidth = Math.abs(currentPx - featureEdgePx)
