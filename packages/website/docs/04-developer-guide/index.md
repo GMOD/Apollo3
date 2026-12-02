@@ -33,3 +33,6 @@ information on how to do so, see the
 [JBrowse docs](https://jbrowse.org/jb2/docs/config_guides/plugins/), and
 additionally the [JBrowse guide](../03-multi-user/03-guides/jbrowse.md) in these
 docs if you're working with a multi-user collaboration server.
+
+The [custom attribute editor example](custom-attribute-editor.md) shows how to
+offer a fixed list of values for one feature attribute.
