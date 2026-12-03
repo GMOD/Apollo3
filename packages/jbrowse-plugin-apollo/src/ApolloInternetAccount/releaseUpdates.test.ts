@@ -59,6 +59,39 @@ describe('Apollo server updates', () => {
     },
   )
 
+  it('resolves the version endpoint within an Apollo subpath', async () => {
+    const request = jest
+      .fn<typeof fetch>()
+      .mockResolvedValue(new Response(null, { status: 404 }))
+
+    await getApolloServerUpdate('admin', `${baseURL}apollo`, signal, request)
+    expect(request.mock.calls[0]?.[0]).toEqual(
+      new URL('apollo/health/version', baseURL),
+    )
+  })
+
+  it('cancels an update check when the account is destroyed', async () => {
+    const controller = new AbortController()
+    const request = jest.fn<typeof fetch>(
+      (_url, options) =>
+        new Promise((_resolve, reject) => {
+          options?.signal?.addEventListener('abort', () => {
+            reject(new Error('aborted'))
+          })
+        }),
+    )
+
+    const result = getApolloServerUpdate(
+      'admin',
+      baseURL,
+      controller.signal,
+      request,
+    )
+    controller.abort()
+    await expect(result).resolves.toBeUndefined()
+    expect(request).toHaveBeenCalledTimes(1)
+  })
+
   it('leaves the login alone when release lookup fails', async () => {
     const request = jest
       .fn<typeof fetch>()

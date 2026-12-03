@@ -938,8 +938,13 @@ const stateModelFactory = (configSchema: ApolloInternetAccountConfigModel) => {
                 self.controller.signal,
               ).then((update) => {
                 if (update && isAlive(self) && self.role === 'admin') {
-                  const { session } = getRoot<ApolloRootModel>(self)
-                  ;(session as unknown as AbstractSessionModel).notify(
+                  const { session: currentSession } =
+                    getRoot<ApolloRootModel>(self)
+                  ;(
+                    currentSession as unknown as
+                      | Partial<AbstractSessionModel>
+                      | undefined
+                  )?.notify?.(
                     `Apollo server ${self.baseURL} is on version ${update.installed}. Version ${update.published} is available. See https://github.com/GMOD/Apollo3/releases for release notes.`,
                     'info',
                   )

@@ -15,14 +15,24 @@ export async function getApolloServerUpdate(
   signal: AbortSignal,
   request = fetch,
 ) {
-  if (role !== 'admin') {
+  if (role !== 'admin' || signal.aborted) {
     return undefined
   }
 
-  const boundedSignal = AbortSignal.any([signal, AbortSignal.timeout(5000)])
+  const controller = new AbortController()
+  const abort = () => {
+    controller.abort()
+  }
+  signal.addEventListener('abort', abort, { once: true })
+  const timeout = setTimeout(abort, 5000)
+
   try {
-    const installed = await request(new URL('health/version', baseURL), {
-      signal: boundedSignal,
+    const serverURL = new URL(baseURL)
+    if (!serverURL.pathname.endsWith('/')) {
+      serverURL.pathname += '/'
+    }
+    const installed = await request(new URL('health/version', serverURL), {
+      signal: controller.signal,
     })
     if (!installed.ok) {
       return undefined
@@ -34,7 +44,7 @@ export async function getApolloServerUpdate(
     }
 
     const latest = await request(latestReleaseURL, {
-      signal: boundedSignal,
+      signal: controller.signal,
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
     })
@@ -54,6 +64,9 @@ export async function getApolloServerUpdate(
     }
   } catch {
     // Release availability should not affect an administrator's login.
+  } finally {
+    clearTimeout(timeout)
+    signal.removeEventListener('abort', abort)
   }
   return undefined
 }
