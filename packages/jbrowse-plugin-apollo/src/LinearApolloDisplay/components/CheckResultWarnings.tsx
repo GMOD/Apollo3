@@ -14,8 +14,15 @@ export const CheckResultWarnings = observer(function CheckResultWarnings({
 }: {
   display: LinearApolloDisplayI
 }) {
-  const { apolloDragging, apolloRowHeight, lgv, session, showCheckResults } =
-    display
+  const {
+    apolloDragging,
+    apolloRowHeight,
+    cursor,
+    lgv,
+    overlayCanvas,
+    session,
+    showCheckResults,
+  } = display
   const { assemblyManager } = session as unknown as AbstractSessionModel
   if (!showCheckResults) {
     return null
@@ -61,6 +68,8 @@ export const CheckResultWarnings = observer(function CheckResultWarnings({
           left={left}
           size={apolloRowHeight}
           disablePointerEvents={Boolean(apolloDragging)}
+          forwardEventsTo={overlayCanvas}
+          cursor={cursor}
           message={checkResult.message}
           count={checkResult.count}
           start={checkResult.start}

@@ -53,6 +53,8 @@ const usage = `Prepare and push source code for new tag release. See code for de
 
 * 'git add' all (and only) the package.json files from previous step
 
+* Regenerate the collaboration server's OpenAPI spec and 'git add' it
+
 * Update the version in the docker-compose docs and the version and release
   date in CITATION.cff, and 'git add' them
 
@@ -133,6 +135,14 @@ exec('yarn', [
   strategy,
 ])
 exec('git', ['add', '--force', 'packages/**/package.json'])
+// The OpenAPI spec includes the server version, so regenerate it after the bump
+exec('yarn', [
+  'workspace',
+  '@apollo-annotation/collaboration-server',
+  'run',
+  'openapi',
+])
+exec('git', ['add', 'packages/apollo-collaboration-server/openapi.json'])
 exec('sed', [
   '--in-place',
   '--regexp-extended',

@@ -1,6 +1,6 @@
 import ErrorIcon from '@mui/icons-material/Error'
 import { Avatar, Badge, Tooltip } from '@mui/material'
-import React, { memo } from 'react'
+import React, { type CSSProperties, memo } from 'react'
 
 import { useStyles } from '../util/displayUtils'
 
@@ -39,19 +39,45 @@ const CheckResultIconContent = memo(function CheckResultIconContent({
   )
 })
 
+/**
+ * Re-dispatch a mouse event that hit the icon on the display's overlay canvas.
+ * Icons are often drawn right on top of a feature edge (e.g. a splice site
+ * warning at the end of an exon), and without this the icon would swallow the
+ * events the canvas needs to show the resize cursor and start dragging that
+ * edge.
+ */
+function forwardMouseEvent(
+  event: React.MouseEvent,
+  target: HTMLCanvasElement | null | undefined,
+) {
+  if (!target) {
+    return
+  }
+  const { nativeEvent } = event
+  target.dispatchEvent(new MouseEvent(nativeEvent.type, nativeEvent))
+}
+
 export function CheckResultIcon({
   top,
   left,
   size,
   disablePointerEvents,
+  forwardEventsTo,
+  cursor,
   ...contentProps
 }: CheckResultIconProps & {
   top: number
   left: number
   size: number
   disablePointerEvents: boolean
+  /** Canvas that handles mouse interactions (hover, drag) under the icon */
+  forwardEventsTo?: HTMLCanvasElement | null
+  /** Cursor to show, so it matches the canvas underneath (e.g. col-resize) */
+  cursor?: CSSProperties['cursor']
 }) {
   return (
+    // The mouse handlers only pass events through to the (mouse-only) canvas
+    // eslint-disable-next-line jsx-a11y-x/no-static-element-interactions
     <div
       style={{
         position: 'absolute',
@@ -61,6 +87,17 @@ export function CheckResultIcon({
         height: size,
         width: size,
         pointerEvents: disablePointerEvents ? 'none' : 'auto',
+        cursor,
+      }}
+      onMouseMove={(event) => {
+        forwardMouseEvent(event, forwardEventsTo)
+      }}
+      onMouseDown={(event) => {
+        forwardMouseEvent(event, forwardEventsTo)
+      }}
+      // eslint-disable-next-line jsx-a11y-x/mouse-events-have-key-events
+      onMouseOut={(event) => {
+        forwardMouseEvent(event, forwardEventsTo)
       }}
     >
       <CheckResultIconContent {...contentProps} />
