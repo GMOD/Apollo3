@@ -46,6 +46,7 @@ import { LoginInProgress } from './components/LoginInProgress'
 import { NoAccess } from './components/NoAccess'
 import type { ApolloInternetAccountConfigModel } from './configSchema'
 import { LoginCancelledError, LoginFailedError } from './loginErrors'
+import { getApolloServerUpdate } from './releaseUpdates'
 
 interface AuthType {
   name: string
@@ -930,6 +931,26 @@ const stateModelFactory = (configSchema: ApolloInternetAccountConfigModel) => {
               return
             }
             reaction.dispose()
+            if (self.role === 'admin') {
+              void getApolloServerUpdate(
+                self.role,
+                self.baseURL,
+                self.controller.signal,
+              ).then((update) => {
+                if (update && isAlive(self) && self.role === 'admin') {
+                  const { session: currentSession } =
+                    getRoot<ApolloRootModel>(self)
+                  ;(
+                    currentSession as unknown as
+                      | Partial<AbstractSessionModel>
+                      | undefined
+                  )?.notify?.(
+                    `Apollo server ${self.baseURL} is on version ${update.installed}. Version ${update.published} is available. See https://github.com/GMOD/Apollo3/releases for release notes.`,
+                    'info',
+                  )
+                }
+              })
+            }
           },
           { name: 'ApolloInternetAccountInstall' },
         )
