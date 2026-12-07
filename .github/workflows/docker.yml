@@ -114,27 +114,65 @@ jobs:
           exit 1
 
       # Release (`latest`) images are built without the registry layer cache
-      - name: Build and push CLI image by digest
+      - name: Build CLI image
         id: build-cli
         uses: docker/build-push-action@v7.4.0
         with:
-          push: true
-          tags: ${{ env.APOLLO_CLI_REGISTRY_IMAGE }}
+          platforms: ${{ matrix.platform }}
           file:
             ${{ inputs.tag == 'dev' && 'packages/apollo-cli/dev.Dockerfile' ||
             'packages/apollo-cli/Dockerfile' }}
           build-args: |
             APOLLO_CLI_VERSION=${{ steps.cli-version.outputs.version }}
-          outputs: type=image,push-by-digest=true,name-canonical=true
+          outputs: type=oci,tar=false,dest=${{ runner.temp }}/apollo-cli
           labels: ${{ steps.meta-cli.outputs.labels }}
           no-cache: ${{ inputs.tag == 'latest' }}
           cache-from: type=registry,ref=${{ env.APOLLO_CLI_REGISTRY_IMAGE }}
           cache-to: type=inline
 
-      - name: Export digests of CLI image
+      - name: Smoke test CLI image
+        run: |
+          skopeo copy "oci:${RUNNER_TEMP}/apollo-cli" docker-daemon:apollo-cli:smoke
+          timeout 30 docker run --rm --pull=never apollo-cli:smoke --help
+
+      - name: Build Collaboration Server image
+        id: build-cs
+        uses: docker/build-push-action@v7.4.0
+        with:
+          platforms: ${{ matrix.platform }}
+          outputs: type=oci,tar=false,dest=${{ runner.temp }}/apollo-cs
+          labels: ${{ steps.meta-cs.outputs.labels }}
+          no-cache: ${{ inputs.tag == 'latest' }}
+          cache-from: type=registry,ref=${{ env.APOLLO_CS_REGISTRY_IMAGE }}
+          cache-to: type=inline
+
+      - name: Smoke test Collaboration Server image
+        run: |
+          skopeo copy "oci:${RUNNER_TEMP}/apollo-cs" docker-daemon:apollo-cs:smoke
+          docker network create apollo-smoke
+          trap 'docker rm -f apollo-smoke-cs apollo-smoke-mongo || true; docker network rm apollo-smoke || true' EXIT
+          docker run --detach --name apollo-smoke-mongo --network apollo-smoke \
+            mongo:7@sha256:8bb4442761a63a8dda452744082cdac9644b429807eb977b42324a63cef59ca4
+          docker run --detach --pull=never --name apollo-smoke-cs --network apollo-smoke \
+            --publish 127.0.0.1::3999 \
+            --env URL=http://localhost:3999 --env NAME=SmokeTest --env PORT=3999 \
+            --env MONGODB_URI=mongodb://apollo-smoke-mongo:27017/smoke \
+            --env FILE_UPLOAD_FOLDER=/tmp --env CORS=false --env LOG_LEVELS=error,warn \
+            --env JWT_SECRET=smoke-test --env SESSION_SECRET=smoke-test \
+            apollo-cs:smoke
+          address=$(docker port apollo-smoke-cs 3999/tcp)
+          if ! timeout 90 bash -c 'until curl -fsS --max-time 3 "http://$1/health"; do sleep 2; done' _ "$address"; then
+            docker logs apollo-smoke-cs
+            exit 1
+          fi
+
+      # Publish the tested image layouts without rebuilding or changing digests.
+      - name: Push CLI image by digest
         env:
           DIGEST: ${{ steps.build-cli.outputs.digest }}
         run: |
+          skopeo copy --all --preserve-digests --dest-authfile "${DOCKER_CONFIG:-$HOME/.docker}/config.json" \
+            "oci:${RUNNER_TEMP}/apollo-cli" "docker://${APOLLO_CLI_REGISTRY_IMAGE}@${DIGEST}"
           digestdir="${RUNNER_TEMP}/digests-cli"
           mkdir -p "${digestdir}"
           touch "${digestdir}/${DIGEST#sha256:}"
@@ -147,22 +185,12 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-      - name: Build and push Collaboration Server image by digest
-        id: build-cs
-        uses: docker/build-push-action@v7.4.0
-        with:
-          push: true
-          tags: ${{ env.APOLLO_CS_REGISTRY_IMAGE }}
-          outputs: type=image,push-by-digest=true,name-canonical=true
-          labels: ${{ steps.meta-cs.outputs.labels }}
-          no-cache: ${{ inputs.tag == 'latest' }}
-          cache-from: type=registry,ref=${{ env.APOLLO_CS_REGISTRY_IMAGE }}
-          cache-to: type=inline
-
-      - name: Export digests of Collaboration Server image
+      - name: Push Collaboration Server image by digest
         env:
           DIGEST: ${{ steps.build-cs.outputs.digest }}
         run: |
+          skopeo copy --all --preserve-digests --dest-authfile "${DOCKER_CONFIG:-$HOME/.docker}/config.json" \
+            "oci:${RUNNER_TEMP}/apollo-cs" "docker://${APOLLO_CS_REGISTRY_IMAGE}@${DIGEST}"
           digestdir="${RUNNER_TEMP}/digests-cs"
           mkdir -p "${digestdir}"
           touch "${digestdir}/${DIGEST#sha256:}"
