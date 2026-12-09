@@ -4,7 +4,7 @@ sidebar_position: 6
 
 import { paperDemoUrls } from '@site/src/demoUrls'
 
-# Annotate genes using peptide evidence
+# Use peptides to rebuild a truncated gene and find a missing one
 
 ![Proteins are digested into peptides, and a mass spectrometer measures them](peptide_workflow.svg)
 

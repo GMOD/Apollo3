@@ -4,7 +4,7 @@ sidebar_position: 2
 
 import { paperDemoUrls } from '@site/src/demoUrls'
 
-# Correct a gene model
+# Fix a misplaced intron that truncates a whipworm protease
 
 The WormBase model of the _Trichuris trichiura_ gene TTRE4102 has one misplaced
 intron and lacks the exons at its 5′ end. In this tutorial you build a

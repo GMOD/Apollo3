@@ -4,7 +4,7 @@ sidebar_position: 4
 
 import { paperDemoUrls } from '@site/src/demoUrls'
 
-# Add a transcript without a coding sequence
+# Add a non-coding brain transcript to human GAP43
 
 In this tutorial you add a transcript of the human gene _GAP43_ that the
 reference annotations lack. Brain long reads and CAGE show a first exon far

@@ -4,7 +4,7 @@ sidebar_position: 3
 
 import { paperDemoUrls } from '@site/src/demoUrls'
 
-# Add an alternative first exon
+# Add an alternative first exon to human IFT25
 
 In this tutorial you build a transcript of the human gene _IFT25_ with a new
 first exon from brain long reads and CAGE, and export it as GFF3.

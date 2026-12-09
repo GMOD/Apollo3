@@ -4,7 +4,7 @@ sidebar_position: 5
 
 import { paperDemoUrls } from '@site/src/demoUrls'
 
-# Fix an exon boundary in the six-frame display
+# Fix a splice site that causes a frameshift in a parasitic worm gene
 
 The WormBase model of the _Onchocerca volvulus_ gene OVOC1304 ends its last
 intron two bases early, which puts exon 3 in the wrong reading frame and cuts

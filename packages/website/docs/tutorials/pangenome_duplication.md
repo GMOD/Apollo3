@@ -4,7 +4,7 @@ sidebar_position: 7
 
 import { paperDemoUrls } from '@site/src/demoUrls'
 
-# Annotate a duplicated gene on a pangenome haplotype
+# Annotate a partly duplicated RAD52 gene on a human haplotype
 
 This tutorial annotates a gene on one haplotype from the human pangenome, at a
 place where that haplotype differs from the reference genome.

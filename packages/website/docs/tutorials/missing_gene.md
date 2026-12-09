@@ -4,7 +4,7 @@ sidebar_position: 1
 
 import { paperDemoUrls } from '@site/src/demoUrls'
 
-# Annotate a missing gene
+# Annotate a whipworm gene that WormBase is missing
 
 Every whipworm and _Trichinella_ annotation in WormBase ParaSite has this gene
 except the one for _T. trichiura_, and the gene predictors AUGUSTUS and Helixer
