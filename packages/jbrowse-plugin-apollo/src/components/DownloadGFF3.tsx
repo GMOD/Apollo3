@@ -197,8 +197,10 @@ export async function downloadAssemblyGFF3(assemblyName: string) {
     ).showSaveFilePicker({ suggestedName: fileName })
     const writable = await handle.createWritable()
     await stream.pipeTo(writable)
-  } catch {
-    saveAs(await streamToBlob(stream), fileName)
+  } catch (error) {
+    if (!(error instanceof DOMException && error.name === 'AbortError')) {
+      saveAs(await streamToBlob(stream), fileName)
+    }
   }
 }
 

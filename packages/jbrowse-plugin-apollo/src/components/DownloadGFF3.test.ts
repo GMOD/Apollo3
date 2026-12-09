@@ -37,4 +37,19 @@ describe('downloadAssemblyGFF3', () => {
       '##gff-version 3\nctgA\ttest\tgene\t100\t200\t.\t+\t.\tID=gene1\n',
     )
   })
+
+  it('saves nothing when the save dialog is cancelled', async () => {
+    saveAs.mockClear()
+    Object.assign(globalThis, {
+      showSaveFilePicker: () =>
+        Promise.reject(new DOMException('cancelled', 'AbortError')),
+    })
+    try {
+      await downloadAssemblyGFF3('exportFallbackAssembly')
+    } finally {
+      Reflect.deleteProperty(globalThis, 'showSaveFilePicker')
+    }
+
+    expect(saveAs).not.toHaveBeenCalled()
+  })
 })
