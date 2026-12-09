@@ -99,8 +99,10 @@ function shrinkFeatures(
         (edge === 'min' && child[edge] < newLocation) ||
         (edge === 'max' && child[edge] > newLocation)
       ) {
+        // This feature is already being shrunk, so the child must not
+        // shrink it (its parent) again
         changes.push(
-          ...shrinkFeatures(child, newLocation, edge, shrinkParent, session),
+          ...shrinkFeatures(child, newLocation, edge, false, session),
         )
       }
     }
@@ -170,15 +172,27 @@ export function getPropagatedLocationChanges(
   if (newLocation === oldLocation) {
     throw new Error(`New and existing locations are the same: "${newLocation}"`)
   }
-  if (edge === 'min') {
-    if (newLocation > oldLocation) {
-      // shrinking feature, may need to shrink children and/or parents
-      return shrinkFeatures(feature, newLocation, edge, shrinkParent, session)
-    }
-    return expandFeatures(feature, newLocation, edge, session)
-  }
-  if (newLocation < oldLocation) {
-    return shrinkFeatures(feature, newLocation, edge, shrinkParent, session)
+  const shrinking =
+    edge === 'min' ? newLocation > oldLocation : newLocation < oldLocation
+  if (shrinking) {
+    // May need to shrink children and/or parents. A CDS can be reached both
+    // as a child and as clipped by its shrinking exon, so keep its first
+    // change only.
+    const changes = shrinkFeatures(
+      feature,
+      newLocation,
+      edge,
+      shrinkParent,
+      session,
+    )
+    const seen = new Set<string>()
+    return changes.filter(({ featureId }) => {
+      if (seen.has(featureId)) {
+        return false
+      }
+      seen.add(featureId)
+      return true
+    })
   }
   return expandFeatures(feature, newLocation, edge, session)
 }

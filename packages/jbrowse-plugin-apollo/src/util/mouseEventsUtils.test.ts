@@ -346,6 +346,22 @@ describe('exon boundary propagation', () => {
     ])
   })
 
+  it('changes each feature once when a transcript start is dragged past its CDS', () => {
+    const features = indexFeatures(createGene())
+    const changes = getPropagatedLocationChanges(
+      getFeature(features, 'mrna02'),
+      5,
+      'min',
+      true,
+    )
+    expect(changes).toEqual([
+      { featureId: 'mrna02', oldLocation: 2, newLocation: 5 },
+      { featureId: 'exon1', oldLocation: 2, newLocation: 5 },
+      { featureId: 'cds1', oldLocation: 3, newLocation: 5 },
+      { featureId: 'gene02', oldLocation: 2, newLocation: 4 },
+    ])
+  })
+
   it('leaves the CDS alone when the exon edge stops at or before it', () => {
     const features = indexFeatures(createGene())
     expect(
