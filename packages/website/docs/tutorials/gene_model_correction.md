@@ -79,6 +79,56 @@ Leave **source**, which becomes the source column of the GFF3.
   **Close**.
 - Open the same menu, select **Export annotations** and click **Download**.
 
+## 6. Open your model as a track
+
+The 3D and alignment viewers are JBrowse plugins that open from an ordinary gene
+track, so load the GFF3 you just downloaded.
+
+- Select **Tools → Plugin store** and click **Install** for **Protein3d** and
+  **MsaView**.
+- Select **File → Open track**, click **File** under **Main file**, choose your
+  GFF3 and click **Add**.
+- Right-click the gene in the new track and point to **Launch**.
+
+![The exported GFF3 open as a new track, with the gene's right-click menu open on Launch, showing Protein view and MSA view](ttre4102_view_launch.png)
+
+## 7. View the protein in 3D
+
+You need a structure file for the protein. Download
+<a href="/tutorials/ttre4102/ttre4102_predicted_structure.pdb" download>our
+Boltz prediction</a> (residues 24–584), or predict your own: copy the protein
+from the **Translation** section of the transcript editor into
+[AlphaFold Server](https://alphafoldserver.com) or
+[ColabFold](https://github.com/sokrypton/ColabFold).
+
+- Right-click the gene in the new track and select **Launch → Protein view...**.
+- Open the **Your file or URL** tab and choose the structure file.
+- Click **Launch 3D protein structure view**.
+
+![The gene beside the predicted structure of its protein in the protein view](ttre4102_view_structure.png)
+
+- **Check the match:** the line above the sequence reads **100% identity**, so
+  the structure was predicted from the protein your model encodes.
+- **pLDDT:** the colored bar under the sequence is the predictor's confidence,
+  with blue high and orange low.
+
+## 8. Compare the protein with its orthologs
+
+Download <a href="/tutorials/ttre4102/ttre4102_orthologs.aln.fa" download>the
+alignment</a> of the corrected protein with five related proteins, made with
+FAMSA.
+
+- Right-click the gene in the new track and select **Launch → MSA view...**.
+- Open the **Manual upload** tab, choose the alignment file and click
+  **Submit**.
+- Drag the alignment to residue 166.
+
+![The gene beside the alignment around residue 166, where all six proteins are nearly identical](ttre4102_view_alignment.png)
+
+- **What to look for:** `DDG` at residues 165–167 includes an aspartate of the
+  active site. It is conserved from whipworms to human, and the WormBase protein
+  starts too late to have it.
+
 ## Follow-up analysis
 
 The analyses in this section were run on the exported model outside Apollo, and
