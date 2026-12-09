@@ -20,8 +20,8 @@ Edits stay in your browser. **Apollo → Undo** reverts the last one.
 
 ## 1. Turn the StringTie transcript into an annotation
 
-- Right-click **STRG.2.1** in the **StringTie (Iso-Seq reads)** track and select
-  **Create Apollo annotation**.
+- Right-click the **STRG.2** transcript in the **StringTie (Iso-Seq reads)**
+  track and select **Create Apollo annotation**.
 - Keep **STRG.2** and **STRG.2.1** selected and click **Create**.
 
 ![The whole window with the StringTie transcript boxed and its menu open on Create Apollo annotation](ttre4102_stringtie.png)
@@ -47,15 +47,16 @@ support but Apollo's check does not accept.
 - Right-click your transcript and select **mRNA → Add coding sequence**.
 - Keep **Calculate longest open reading frame** and click **Submit**.
 
-Your protein has 1,049 residues, and starts in exons that WormBase lacks:
+Your protein starts in exons that WormBase lacks. The **Translation** section of
+the transcript editor shows 1,049 residues.
 
 ![The new transcript above the WormBase model, with its additional 5′ exons boxed](ttre4102_both.png)
 
 ## 4. Name your corrected gene
 
 - Right-click your transcript and select **mRNA → Open transcript editor**.
-- Under **Attributes**, use the **⋯** menus to delete **ID** and **\_id**, and
-  set **Name** to `TTRE4102_t1`.
+- Expand **Attributes**, then use the **⋯** menus to delete **ID** and **\_id**,
+  and set **Name** to `TTRE4102_t1`.
 - Right-click the transcript and select **gene → Open feature details**.
 - Delete **ID** and set **Name** to `TTRE4102`.
 
@@ -81,14 +82,15 @@ The protein viewers work on ordinary gene tracks, so reopen your export as one.
 
 - Download
   <a href="/tutorials/ttre4102/ttre4102_predicted_structure.pdb" download>the
-  predicted structure</a>, or make your own with
+  predicted structure</a> of residues 24–584. Or make your own: paste the
+  protein from the transcript editor's **Translation** section into
   [AlphaFold Server](https://alphafoldserver.com).
 - Right-click the gene in your exported track and select **Launch → Protein
   view...**.
 - On the **Your file or URL** tab, choose the structure file and click **Launch
   3D protein structure view**.
 
-**100% identity** means the structure matches your protein:
+**100% identity** means the structure matches that part of your protein:
 
 ![The gene beside the predicted structure of its protein in the protein view](ttre4102_view_structure.png)
 
@@ -99,16 +101,16 @@ The protein viewers work on ordinary gene tracks, so reopen your export as one.
 - Right-click the gene in your exported track and select **Launch → MSA
   view...**.
 - On the **Manual upload** tab, choose the file and click **Submit**.
-- Drag the alignment to residue 166.
+- Drag the alignment until the top row reads `LDDGIQRDHPD`.
 
-This active-site region, which the WormBase protein lacks, is conserved from
-whipworm to human:
+The first `D` after the `L` is part of the active site. The WormBase protein
+lacks this region, which is conserved from whipworm to human.
 
 ![The gene beside the alignment around residue 166, where all six proteins are nearly identical](ttre4102_view_alignment.png)
 
 ## Test your correction further
 
-These analyses were run outside Apollo. Click a genome view to open it.
+These analyses were run outside Apollo. Click a picture to open it.
 
 **The restored part (orange) holds most of the active site (red).**
 

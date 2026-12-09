@@ -23,6 +23,9 @@ Edits stay in your browser. **Apollo → Undo** reverts the last one.
 The red box marks reads and CAGE tags (transcription start sites) that begin
 upstream of the annotated first exon.
 
+The pictures label the Ensembl track **release 115 (before TAGENE)**. In the
+demo it is called **Ensembl genes**.
+
 ![The starting view at the 5′ end of IFT25. A red box runs down the PacBio, ONT, StringTie and CAGE reverse tracks, around a group of reads, an assembled first exon and a CAGE cluster to the left of the annotated first exons.](alternative_first_exon_evidence.png)
 
 ## 2. Duplicate IFT25-201
@@ -37,7 +40,8 @@ upstream of the annotated first exon.
 
 On your copy, the highlighted transcript:
 
-- Drag the left end of the first exon left until the readout shows `53946319`.
+- Point at the left end of the first exon until you see a resize arrow, then
+  drag left until the readout shows `53946319`.
 - Drag its right end left until the readout shows `53946237`.
 
 ![The whole window after the two drags. A red box marks the moved first exon of the copy, above the upstream reads and CAGE cluster.](alternative_first_exon_moved.png)
@@ -45,7 +49,7 @@ On your copy, the highlighted transcript:
 ## 4. Name your new transcript
 
 - Right-click your copy and select **mRNA → Open transcript editor**.
-- Under **Attributes**, open **⋯** beside **Name**, select **Edit**, enter
+- Expand **Attributes**, open **⋯** beside **Name**, select **Edit**, enter
   `IFT25-new` and click **Update**.
 - Delete **transcript_id**, which still holds the ID of IFT25-201.
 - Close the editor.

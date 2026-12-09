@@ -22,8 +22,8 @@ Edits stay in your browser. **Apollo → Undo** reverts the last one.
 ## 1. Spot the duplication
 
 The top row is the reference genome and the bottom row is this person's. Where
-the red bands split, one stretch of the reference appears twice. The boxed
-transcript runs through both copies.
+two red bands leave the same stretch of the reference, this person has it twice.
+The boxed transcript runs through both copies.
 
 ![The starting view. The top row is GRCh38 with the RefSeq RAD52 transcript, the bottom row is HG02965 haplotype 2 with the three gene sets and the long reads, and red bands join them. A red box marks STRG.1.1, the StringTie transcript that runs through both copies.](pangenome_duplication_start.png)
 
@@ -31,15 +31,15 @@ transcript runs through both copies.
 
 - Right-click the boxed transcript, **STRG.1.1**, and select **Create Apollo
   annotation**.
-- Keep only **STRG.1** and **STRG.1.1** selected and click **Create**.
+- Untick **STRG.1.2** to **STRG.1.7**, then click **Create**.
 
 ![The Create Apollo Annotation dialog with the gene STRG.1 and the transcript STRG.1.1 selected](pangenome_duplication_dialog.png)
 
 ## 3. Verify the introns against the reads
 
 - Right-click your new transcript and select **mRNA → Open transcript editor**.
-- In the **Exons** table, check that every intron starts with **GT** and ends
-  with **AG**.
+- In the **Exons** table, check that every exon has **AG** before it and **GT**
+  after it, except at the two ends of the transcript.
 - Check that each intron matches an arc in the reads track.
 
 ## 4. Translate the transcript
@@ -54,8 +54,8 @@ The protein's DNA-binding domain now appears twice:
 
 ## 5. Name your gene and export it
 
-- In the transcript editor, under **Attributes**, use the **⋯** menus to delete
-  **ID** and **\_id**, and set **Name** to `RAD52-dup`.
+- In the transcript editor, expand **Attributes**, then use the **⋯** menus to
+  delete **ID** and **\_id**, and set **Name** to `RAD52-dup`.
 - Right-click the transcript and select **gene → Open feature details**.
 - Delete **ID** and set **Name** to `RAD52`.
 - Close the right panel.

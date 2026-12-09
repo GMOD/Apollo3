@@ -34,7 +34,8 @@ flipped, because the gene is on the reverse strand.
 The transcript stops just short of a start codon, the **M** boxed below.
 
 - Scroll down to the second, base-level view.
-- Drag the left end of the transcript until the readout shows `22211096`.
+- Point at the left end of the transcript until you see a resize arrow, then
+  drag until the readout shows `22211096`.
 
 ![The 5′ end of the transcript, with the start codon marked](missing_gene_five_prime.png)
 
@@ -45,13 +46,13 @@ The transcript stops just short of a start codon, the **M** boxed below.
 - Right-click your transcript and select **mRNA → Add coding sequence**.
 - Keep **Calculate longest open reading frame** and click **Submit**.
 
-The exons turn from gray to colored, one color per reading frame.
+The coding parts of the exons turn from gray to colored.
 
 ## 4. Name your new gene
 
 - Right-click your transcript and select **mRNA → Open transcript editor**.
-- Under **Attributes**, use the **⋯** menus to delete **ID** and **\_id**, and
-  set **Name** to `D918_05905-like`.
+- Expand **Attributes**, then use the **⋯** menus to delete **ID** and **\_id**,
+  and set **Name** to `D918_05905-like`.
 - Right-click the transcript and select **gene → Open feature details**.
 - Delete **ID** and set **Name** to `D918_05905-like`.
 
@@ -64,7 +65,7 @@ The exons turn from gray to colored, one color per reading frame.
 
 ## Confirm that the gene is real
 
-These analyses were run outside Apollo. Click a genome view to open it.
+These analyses were run outside Apollo. Click a picture to open it.
 
 **The exons are more conserved than the introns** across four whipworm species.
 
@@ -74,9 +75,9 @@ These analyses were run outside Apollo. Click a genome view to open it.
 
 ![Bar charts of the averaged conservation, and of conservation at the first, second and third letter of each codon](missing_gene_followup_conservation.png)
 
-**Related proteins start at the same methionine.**
+**Five of six related proteins start at the same methionine.**
 
-[![The curated protein aligned with five orthologs, all starting at the same methionine](missing_gene_followup_orthologs.png)](https://jbrowse.org/demos/trich/live/fig3_order_msa.html)
+[![The curated protein aligned with five orthologs, five of the six starting at the same methionine](missing_gene_followup_orthologs.png)](https://jbrowse.org/demos/trich/live/fig3_order_msa.html)
 
 **The DNA matches the genes in _T. muris_ and _T. suis_.**
 

@@ -21,28 +21,31 @@ Edits stay in your browser. **Apollo → Undo** reverts the last one.
 
 ## 1. Fix the splice site of exon 3
 
-Exon 3 sits in a different reading frame from exons 1 and 2, and has an orange
-**!**:
+The orange **!** on exon 3 marks a bad splice site:
 
 ![The uncorrected gene, with exon 3 and its failed check marked](exon_boundary_before.png)
 
 - Enter `OVOC_OM1b:8966056..8966136` in the location box.
-- Drag the right end of the green exon left until the readout shows `8966121`.
 
-The gene reads right to left, so this is where exon 3 begins:
+An intron should end in AG. This one ends in AT, and the AG is two bases further
+along. The gene reads right to left:
 
 ![Exon 3 before the edit, with the AT acceptor and the end to drag marked](exon_boundary_acceptor.png)
 
-The exon turns blue and moves into the correct frame:
+- Point at the right end of the green exon until you see a resize arrow, then
+  drag left until the readout shows `8966121`.
+
+The exon turns blue and moves into another reading frame. A new **!** means it
+now needs a stop codon:
 
 ![Exon 3 after the edit, one row lower, with the next stop codon marked](exon_boundary_moved.png)
 
 ## 2. Drag the exon to the new stop codon
 
-- Drag the left end of the blue exon to the stop codon (black mark), at
-  `8966066`.
-- Drag it to `8966066` again. The first drag moves the exon, the second moves
-  the coding sequence.
+- Drag the left end of the blue exon to the stop codon (black mark), until the
+  readout shows `8966066`.
+- The coding sequence has not moved with it. Drag the left end of the blue
+  coding part to `8966066` too. This time the readout says CDS.
 
 ![Exon 3 extended to the stop codon](exon_boundary_extended.png)
 
@@ -79,8 +82,9 @@ To edit your own files this way, see
 
 These analyses were run outside Apollo. Click a picture to open it.
 
-**The restored tail (orange) completes a two-helix hairpin.** Residue 78 (red)
-is where a human variant causes the disease MEDS1.
+**The restored tail (orange) completes a two-helix hairpin.** In humans, a
+variant at residue 78 (red) causes the disease MEDS1; the worms have a different
+amino acid there. The prediction is only moderately confident.
 
 [![A Boltz prediction of the corrected protein, two helices, with the residues the WormBase protein gets wrong or lacks in orange and residue 78, where the human variant L78P causes the disease MEDS1, in red](exon_boundary_followup_structure.png)](https://jbrowse.org/demos/trich/live/ovoc1304_structure.html)
 

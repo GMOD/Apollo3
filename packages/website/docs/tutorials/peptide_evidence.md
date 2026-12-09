@@ -7,9 +7,10 @@ import { paperDemoUrls } from '@site/src/demoUrls'
 
 # Use peptides to rebuild a truncated gene and find a missing one
 
-Peptides found by mass spectrometry show where protein is encoded. Here they
-reveal a whipworm gene that is missing most of its protein, and a second gene
-that is missing altogether.
+Peptides found by mass spectrometry show where protein is encoded. Here,
+peptides from the mouse whipworm _T. muris_ reveal a gene in the human whipworm
+_T. trichiura_ that is missing most of its protein, and a second gene that is
+missing altogether.
 
 ![Proteins are digested into peptides, and a mass spectrometer measures them](peptide_workflow.svg)
 
@@ -32,7 +33,7 @@ protein and the StringTie transcripts span both.
 
 - Right-click the top transcript in **StringTie transcripts (ERR1200730)** and
   select **Create Apollo annotation**.
-- Keep only **STRG.1** and **STRG.1.1** selected and click **Create**.
+- Untick **STRG.1.2** and **STRG.1.3**, then click **Create**.
 
 ![The Create Apollo Annotation dialog with the gene STRG.1 and the transcript STRG.1.1 selected](peptide_ttre1953_dialog.png)
 
@@ -42,13 +43,14 @@ protein and the StringTie transcripts span both.
   Add coding sequence**.
 - Keep **Calculate longest open reading frame** and click **Submit**.
 
-The protein is now about three times as long as the WormBase one.
+The protein is now about three times as long as the WormBase one. Its start is
+the least certain part, with no peptide to support it.
 
 ## 4. Name your rebuilt gene
 
 - Right-click your transcript and select **mRNA → Open transcript editor**.
-- Under **Attributes**, use the **⋯** menus to delete **ID** and **\_id**, and
-  set **Name** to `TTRE1953_t1`.
+- Expand **Attributes**, then use the **⋯** menus to delete **ID** and **\_id**,
+  and set **Name** to `TTRE1953_t1`.
 - Right-click the transcript and select **gene → Open feature details**.
 - Delete **ID** and set **Name** to `TTRE1953`.
 
@@ -73,7 +75,7 @@ view</a>
 
 - Right-click **TMUE_3000011388** in **T. muris proteins (miniprot)**, select
   **Create Apollo annotation** and click **Create**.
-- Right-click the new gene and select **mRNA → Open transcript editor**. Under
+- Right-click the new gene and select **mRNA → Open transcript editor**. Expand
   **Attributes**, delete **score**, **rank**, **identity**, **positive**,
   **Target** and **ID**, and set **Name** to `TMUE_3000011388-like`.
 - Right-click the gene, select **CDS → Open feature details** and delete

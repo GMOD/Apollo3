@@ -8,8 +8,8 @@ import { paperDemoUrls } from '@site/src/demoUrls'
 # Add a non-coding brain transcript to human GAP43
 
 In the brain, some _GAP43_ transcripts start far upstream, in an exon that
-GENCODE and RefSeq lack. That exon replaces the start codon, so you annotate the
-transcript without a coding sequence.
+GENCODE and RefSeq lack. It replaces the usual first exon, which holds the start
+codon, so you annotate the transcript without a coding sequence.
 
 ![The whole window with the new transcript highlighted in the third row of the Annotations track. Its first exon, in a red box at the left, lies far upstream of the first exon of the other two transcripts, above the long reads and CAGE tags that start there.](gap43_first_exon_final.png)
 
@@ -22,8 +22,7 @@ Edits stay in your browser. **Apollo → Undo** reverts the last one.
 ## 1. Spot the upstream first exon
 
 The red box marks long reads and CAGE tags (transcription start sites) far
-upstream of the annotated first exon, at the right. If a track shows **Force
-load**, click it.
+upstream of the annotated first exon, at the right.
 
 ![The starting view, with both first exons of GAP43. A red box runs down the PacBio, ONT and CAGE forward tracks around a group of read starts and a CAGE cluster at the left; the annotated first exon and its larger CAGE cluster are at the right edge.](gap43_first_exon_evidence.png)
 
@@ -49,7 +48,8 @@ Your copy appears in the third row.
 ## 4. Change the feature type to transcript
 
 - Right-click your copy and select **mRNA → Open feature details**.
-- In **Type**, type `transcript` in full and press Enter.
+- In **Type**, type `transcript` in full and press Enter. Do not pick a
+  suggestion such as `transcript_region`.
 - Close the drawer.
 
 ![The whole window with the Apollo feature details drawer open at the right. A red box marks its Type box, which reads transcript, above the copied attributes.](gap43_first_exon_type.png)
@@ -65,7 +65,7 @@ Your copy appears in the third row.
 
 ## 6. Name your new transcript
 
-Under **Attributes** in the transcript editor, use the **⋯** menus to:
+In the transcript editor, expand **Attributes** and use the **⋯** menus to:
 
 - set **Name** to `GAP43-new`
 - set **biotype** to `protein_coding_CDS_not_defined`
@@ -83,9 +83,9 @@ Under **Attributes** in the transcript editor, use the **⋯** menus to:
 
 ![The whole GAP43 gene, with the new transcript highlighted in the third row of the Annotations track and its first exon in a red box at the left end. Junction arcs in the PacBio and ONT tracks join the new exon to exon 2.](gap43_first_exon_overview.png)
 
-## Test whether the new exon is coding
+## See whether and where the new exon is used
 
-These analyses were run outside Apollo. Click a genome view to open it.
+These analyses were run outside Apollo. Click a picture to open it.
 
 **Long reads start at a CAGE peak in the new exon.**
 
@@ -95,6 +95,6 @@ These analyses were run outside Apollo. Click a genome view to open it.
 
 [![The whole gene with the new transcript, PacBio reads, Ribo-seq and PhyloCSF forward tracks](gap43_first_exon_followup_coding.png)](https://jbrowse.org/demos/trich/live/gap43_coding.html)
 
-**It is used almost only in brain cortex.**
+**It is used almost only in brain cortex**, and even there by few reads.
 
 ![The share of GTEx samples with a short read spliced from the new exon to exon 2, by brain region and for all other tissues together](gap43_first_exon_followup_tissues.png)
