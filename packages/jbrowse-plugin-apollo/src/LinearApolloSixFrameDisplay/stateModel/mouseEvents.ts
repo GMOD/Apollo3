@@ -288,16 +288,17 @@ export function mouseEventsModelFactory(
         }
       },
       onMouseUp(event: CanvasMouseEvent) {
+        // Ending a drag is not a click, so it must not change the selection
+        if (self.apolloDragging) {
+          self.endDrag()
+          return
+        }
         const mousePosition = self.getMousePosition(event)
         if (isMousePositionWithFeature(mousePosition)) {
           const glyph = self.getGlyph(mousePosition.feature)
           glyph.onMouseUp(self, mousePosition, event)
         } else {
           self.setSelectedFeature()
-        }
-
-        if (self.apolloDragging) {
-          self.endDrag()
         }
       },
     }))
