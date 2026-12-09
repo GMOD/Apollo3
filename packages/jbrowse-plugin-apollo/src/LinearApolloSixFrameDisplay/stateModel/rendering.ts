@@ -130,7 +130,9 @@ export function renderingModelFactory(
         const { session, showFeatureLabels } = self
         if (isCDSFeature(feature, session)) {
           const transcript = feature.parent
-          if (!transcript) {
+          // Until the ontology's equivalent types load, an mRNA isn't known to
+          // be a transcript and asking it for CDS locations would throw
+          if (!transcript || !isTranscriptFeature(transcript, session)) {
             return
           }
           for (const cds of transcript.cdsLocations.flat()) {

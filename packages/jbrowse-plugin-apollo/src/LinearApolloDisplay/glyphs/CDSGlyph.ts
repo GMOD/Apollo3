@@ -6,7 +6,7 @@ import type { MenuItem } from '@jbrowse/core/ui'
 import { getFrame } from '@jbrowse/core/util'
 import type { ContentBlock } from '@jbrowse/core/util/blockTypes'
 
-import { isSelectedFeature } from '../../util'
+import { isSelectedFeature, isTranscriptFeature } from '../../util'
 import type { LinearApolloDisplay } from '../stateModel'
 
 import { boxGlyph } from './BoxGlyph'
@@ -68,7 +68,7 @@ function draw(
   block: ContentBlock,
 ) {
   const transcript = cds.parent
-  if (!transcript) {
+  if (!transcript || !isTranscriptFeature(transcript, display.session)) {
     boxGlyph.draw(display, ctx, cds, row, 0, block)
     return
   }

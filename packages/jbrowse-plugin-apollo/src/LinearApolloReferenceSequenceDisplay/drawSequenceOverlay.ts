@@ -4,6 +4,7 @@ import type { BlockSet, ContentBlock } from '@jbrowse/core/util/blockTypes'
 import type { Theme } from '@mui/material'
 
 import type { ApolloSessionModel, HoveredFeature } from '../session'
+import { isTranscriptFeature } from '../util/glyphUtils'
 
 function getSeqRow(
   strand: 1 | -1 | undefined,
@@ -145,7 +146,14 @@ export function drawSequenceOverlay(
       selectedFeature,
       hoveredFeature?.feature,
     ].filter<AnnotationFeature>((f) => f !== undefined)) {
-      if (featureTypeOntology.isTypeOf(feature.type, 'CDS')) {
+      // Until the ontology's equivalent types load, an mRNA isn't known to
+      // be a transcript and asking it for CDS locations would throw
+      const { parent } = feature
+      if (
+        featureTypeOntology.isTypeOf(feature.type, 'CDS') &&
+        parent &&
+        isTranscriptFeature(parent, session)
+      ) {
         drawCDSHighlight(
           ctx,
           feature,
