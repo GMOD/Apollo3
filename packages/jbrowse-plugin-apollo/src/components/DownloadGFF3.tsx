@@ -184,7 +184,7 @@ function getAssemblyGFF3Stream(assemblyName: string): ReadableStream<string> {
   )
 }
 
-async function downloadAssemblyGFF3(assemblyName: string) {
+export async function downloadAssemblyGFF3(assemblyName: string) {
   const stream = getAssemblyGFF3Stream(assemblyName)
   const fileName = `${assemblyName}.gff3`
   try {
@@ -198,9 +198,21 @@ async function downloadAssemblyGFF3(assemblyName: string) {
     const writable = await handle.createWritable()
     await stream.pipeTo(writable)
   } catch {
-    const blob = await new Response(stream).blob()
-    saveAs(blob, fileName)
+    saveAs(await streamToBlob(stream), fileName)
   }
+}
+
+// Collects the stream into a Blob for browsers without showSaveFilePicker.
+// Blob encodes string parts as UTF-8, whereas new Response(stream) only
+// accepts a stream of bytes and fails on a stream of strings.
+async function streamToBlob(stream: ReadableStream<string>): Promise<Blob> {
+  const parts: string[] = []
+  const reader = stream.getReader()
+  for (let result = await reader.read(); !result.done; ) {
+    parts.push(result.value)
+    result = await reader.read()
+  }
+  return new Blob(parts, { type: 'text/plain' })
 }
 
 async function* getFeaturesForAssembly(assemblyName: string) {
