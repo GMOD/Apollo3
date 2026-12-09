@@ -72,3 +72,24 @@
   content: 'del';
   background-color: #c62828;
 }
+
+.markdown table:has(img) {
+  display: table;
+  width: min(1100px, calc(100vw - 2rem));
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  table-layout: fixed;
+}
+
+.markdown table:has(img) th,
+.markdown table:has(img) td {
+  width: 50%;
+  vertical-align: top;
+}
+
+.markdown table:has(img) img {
+  width: 100%;
+  max-height: 36rem;
+  object-fit: contain;
+}

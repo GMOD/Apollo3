@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="230" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+
+  <g id="protein">
+    <rect x="30" y="85" width="160" height="26" rx="13" fill="#4c78a8"/>
+    <rect x="60" y="85" width="2" height="26" fill="#ffffff"/>
+    <rect x="110" y="85" width="2" height="26" fill="#ffffff"/>
+    <rect x="150" y="85" width="2" height="26" fill="#ffffff"/>
+    <text x="110" y="190" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Protein</text>
+  </g>
+
+  <path d="M200 98 H250" stroke="#57606a" stroke-width="3" fill="none"/>
+  <path d="M250 91 L264 98 L250 105 Z" fill="#57606a"/>
+
+  <g id="grinder">
+    <path d="M285 52 H385 L365 112 H305 Z" fill="#8c959f" stroke="#57606a" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="305" y="112" width="60" height="34" rx="4" fill="#6e7781" stroke="#57606a" stroke-width="3"/>
+    <path d="M365 129 H398 V104" stroke="#57606a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="398" cy="100" r="7" fill="#57606a"/>
+    <rect x="300" y="146" width="70" height="8" rx="3" fill="#57606a"/>
+    <path d="M300 38 L312 52 M335 30 V52 M370 38 L358 52" stroke="#4c78a8" stroke-width="5" stroke-linecap="round"/>
+    <text x="335" y="190" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Trypsin digestion</text>
+  </g>
+
+  <path d="M420 98 H470" stroke="#57606a" stroke-width="3" fill="none"/>
+  <path d="M470 91 L484 98 L470 105 Z" fill="#57606a"/>
+
+  <g id="peptides">
+    <rect x="500" y="62" width="44" height="14" rx="7" fill="#f58518"/>
+    <rect x="550" y="62" width="30" height="14" rx="7" fill="#54a24b"/>
+    <rect x="510" y="86" width="36" height="14" rx="7" fill="#b279a2"/>
+    <rect x="552" y="86" width="42" height="14" rx="7" fill="#e45756"/>
+    <rect x="500" y="110" width="28" height="14" rx="7" fill="#72b7b2"/>
+    <rect x="534" y="110" width="46" height="14" rx="7" fill="#eeca3b"/>
+    <text x="547" y="190" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Peptides</text>
+  </g>
+
+  <path d="M615 98 H665" stroke="#57606a" stroke-width="3" fill="none"/>
+  <path d="M665 91 L679 98 L665 105 Z" fill="#57606a"/>
+
+  <g id="spectrum">
+    <rect x="695" y="50" width="175" height="105" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="3"/>
+    <path d="M712 138 H855" stroke="#57606a" stroke-width="2"/>
+    <g stroke="#4c78a8" stroke-width="5" stroke-linecap="round">
+      <path d="M722 138 V112"/>
+      <path d="M738 138 V90"/>
+      <path d="M754 138 V120"/>
+      <path d="M770 138 V70"/>
+      <path d="M786 138 V104"/>
+      <path d="M802 138 V84"/>
+      <path d="M818 138 V116"/>
+      <path d="M834 138 V98"/>
+    </g>
+    <text x="782" y="190" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Mass spectrometry</text>
+  </g>
+</svg>
