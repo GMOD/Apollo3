@@ -37,11 +37,11 @@ interface LinearApolloSixFrameDisplayProps {
 export const LinearApolloSixFrameDisplay = observer(
   function LinearApolloSixFrameDisplay(
     props: LinearApolloSixFrameDisplayProps,
-    apolloDragging,
   ) {
     const theme = useTheme()
     const { model } = props
     const {
+      apolloDragging,
       apolloRowHeight,
       contextMenuItems: getContextMenuItems,
       cursor,
