@@ -4,9 +4,9 @@ sidebar_position: 7
 
 import { paperDemoUrls } from '@site/src/demoUrls'
 
-# Worked example: annotating a gene in the human pangenome
+# Annotate a duplicated gene on a pangenome haplotype
 
-This example annotates a gene on one haplotype from the human pangenome, at a
+This tutorial annotates a gene on one haplotype from the human pangenome, at a
 place where that haplotype differs from the reference genome.
 
 - **The difference:** on this haplotype (Human Pangenome Reference Consortium
@@ -25,13 +25,22 @@ introns against the reads, add its coding sequence and export it as GFF3.
 
 ![The finished transcript in the Annotations track of the haplotype row, below the GRCh38 row and its RefSeq transcript. Red bands join the one GRCh38 copy of exons 2 to 7 to both copies on the haplotype.](pangenome_duplication_final.png)
 
+In this tutorial you will learn to:
+
+- compare a haplotype with the reference genome in a synteny view
+- check introns against long reads
+- build a gene that annotations lifted from the reference miss
+
 <a href={paperDemoUrls.pangenomeDuplication}
 className="button button--primary button--lg" target="_blank">Open the starting
 view</a>
 
 Edits stay in your browser. **Apollo → Undo** reverts the last one.
 
-## 1. Look at the duplication
+## 1. Spot the duplication
+
+Compare this haplotype with the reference genome to see which exons it has
+twice.
 
 ![The starting view. The top row is GRCh38 with the RefSeq RAD52 transcript, the bottom row is HG02965 haplotype 2 with the three gene sets and the long reads, and red bands join them. A red box marks STRG.1.1, the StringTie transcript that runs through both copies.](pangenome_duplication_start.png)
 
@@ -56,13 +65,17 @@ Edits stay in your browser. **Apollo → Undo** reverts the last one.
 - **Kinnex long reads (HG02965, HPRC release 2):** full-length cDNA reads from
   the HG02965 cell line, one per line below the arcs. The junction arcs join
   exon 1 to the first copy, the end of the first copy to the start of the
-  second, and the second copy to exon 8. The arc between the two copies can only
-  come from this haplotype.
+  second, and the second copy to exon 8.
+- **The telling junction:** the arc between the two copies can only come from
+  this haplotype.
 
-## 2. Create a transcript from STRG.1.1
+## 2. Turn STRG.1.1 into an annotation
 
-- Right-click the top transcript in **StringTie transcripts (HG02965 Kinnex
-  reads)**, marked in red above, and select **Create Apollo annotation**.
+STRG.1.1 is a transcript assembled from long reads that includes both copies of
+the duplicated exons.
+
+- Right-click the top transcript (STRG.1.1) in **StringTie transcripts (HG02965
+  Kinnex reads)** and select **Create Apollo annotation**.
 - In the dialog, clear the boxes for **STRG.1.2** to **STRG.1.7**, keep
   **STRG.1** and **STRG.1.1**, and click **Create**.
 
@@ -71,17 +84,24 @@ Edits stay in your browser. **Apollo → Undo** reverts the last one.
 A gene with one transcript appears in **Annotations (HG02965 haplotype 2)**,
 with the 18 exons of STRG.1.1. It is gray because it has no coding sequence yet.
 
-## 3. Check the introns against the reads
+## 3. Verify the introns against the reads
 
-- Right-click the new transcript and select **mRNA → Open transcript editor**.
+Check that each intron of your transcript has normal splice sites and is
+supported by reads.
+
+- Right-click your transcript in **Annotations (HG02965 haplotype 2)** and
+  select **mRNA → Open transcript editor**.
 - In the **Exons** table, check that each exon has **AG** before it and **GT**
   after it, except the two ends of the transcript.
 - Compare each intron with the junction arcs in the reads track. Each one should
   match an arc that many reads share.
 
-## 4. Add the coding sequence
+## 4. Translate the transcript
 
-- Right-click the transcript and select **mRNA → Add coding sequence**.
+Add a coding sequence to see what protein the duplicated gene would make.
+
+- Right-click your transcript in **Annotations (HG02965 haplotype 2)** and
+  select **mRNA → Add coding sequence**.
 - Keep **Calculate longest open reading frame** and click **Submit**.
 - In the transcript editor, open the **Translation** section.
 
@@ -92,11 +112,13 @@ with the 18 exons of STRG.1.1. It is gray because it has no coding sequence yet.
   copy's exon 2, the full RAD52 protein follows, so the DNA-binding domain is
   there twice.
 
-## 5. Name, check and export
+## 5. Name your gene and export it
 
-The transcript and gene have the StringTie names and IDs.
+Your annotation still has the names and IDs that StringTie gave it. Rename it
+before you export.
 
-- In the transcript editor, open **Attributes**.
+- Right-click your transcript, select **mRNA → Open transcript editor** and open
+  **Attributes**.
 - Use the **⋯** menus to delete **ID** and **\_id**, and to edit **Name** to
   `RAD52-dup`.
 - Right-click the transcript and select **gene → Open feature details**.
@@ -104,9 +126,10 @@ The transcript and gene have the StringTie names and IDs.
 - Close the panel on the right.
 - Open the **⋮** menu beside **Annotations (HG02965 haplotype 2)** and select
   **View Check Results**. Check that the table is empty, and click **Close**.
-- Open the same menu, select **Export annotations** and click **Download**.
+- Open the **⋮** menu beside **Annotations (HG02965 haplotype 2)** again, select
+  **Export annotations** and click **Download**.
 
-## Sources and limits
+## Trace the data and its limits
 
 - **Assembly:** HG02965 haplotype 2, HPRC release 2 (GCA_042031845.1), the
   region CM087394.1:913,901-1,019,000.

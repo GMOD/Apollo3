@@ -4,14 +4,22 @@ sidebar_position: 5
 
 import { paperDemoUrls } from '@site/src/demoUrls'
 
-# Worked example: correcting an exon boundary in Onchocerca volvulus
+# Fix an exon boundary in the six-frame display
 
 The WormBase model of the _Onchocerca volvulus_ gene OVOC1304 ends its last
 intron two bases early, which puts exon 3 in the wrong reading frame and cuts
-the protein short. This page fixes the boundary in Apollo's six-frame display,
-which works like the frame lines in Artemis, and exports the corrected model.
+the protein short.
+
+This tutorial fixes the boundary in Apollo's six-frame display, which works like
+the frame lines in Artemis, and exports the corrected model.
 
 ![The corrected OVOC1304 model in the six-frame display, above the reference sequence](exon_boundary_final.png)
+
+In this tutorial you will learn to:
+
+- spot a frameshift in the six-frame display
+- drag a splice site and a stop codon into place
+- check the protein and export the corrected model as GFF3
 
 <a href={paperDemoUrls.exonBoundary}
 className="button button--primary button--lg" target="_blank">Open the starting
@@ -19,7 +27,10 @@ view</a>
 
 Edits stay in your browser. **Apollo → Undo** reverts the last one.
 
-## 1. Move the acceptor of exon 3
+## 1. Fix the splice site of exon 3
+
+The intron before exon 3 ends two bases early, which shifts the reading frame.
+Drag the start of the exon to fix it.
 
 ![The uncorrected gene, with exon 3 and its failed check marked](exon_boundary_before.png)
 
@@ -48,11 +59,15 @@ Zoom in and drag the boundary:
   appears at the left end of the segment. The next stop codon in its row is the
   black mark to the left.
 
-## 2. Extend the exon to the new stop codon
+## 2. Drag the exon to the new stop codon
 
-- Drag the left end of the blue segment to the left until the readout shows
-  `8966066`, the edge of the stop codon mark in the same row.
-- Drag the same end to `8966066` again. This time the readout names the CDS.
+With exon 3 in the right reading frame, the protein continues further. Extend
+the exon to its stop codon.
+
+- Drag the left end of exon 3 (the blue segment) to the left until the readout
+  shows `8966066`, the edge of the black stop codon mark in the same row.
+- Drag the left end of the blue segment to `8966066` a second time. The readout
+  now says CDS.
 
 ![Exon 3 extended to the stop codon](exon_boundary_extended.png)
 
@@ -60,9 +75,12 @@ Zoom in and drag the boundary:
   gene. The coding sequence does not follow the exon, so the second drag moves
   its end.
 
-## 3. Check the coordinates and the protein
+## 3. Verify your protein
 
-- Click the blue segment to open the transcript editor.
+Confirm in the transcript editor that the splice sites and the protein are
+right.
+
+- Click exon 3, the blue segment, to open the transcript editor.
 - Open **Translation**.
 
 What the editor shows:
@@ -73,21 +91,23 @@ What the editor shows:
 - **Protein:** the translation runs from M to a stop codon and matches the
   _Onchocerca ochengi_ ortholog.
 
-## 4. Delete the stale protein identifier
+## 4. Remove the outdated protein ID
 
-The transcript and its coding sequence still have `wormpep=OVP12617`, the
-identifier of the old, shorter protein.
+Your corrected transcript and its coding sequence are still labeled
+`wormpep=OVP12617`, the ID of the shorter protein from before your fix. Delete
+it from both.
 
 - In the transcript editor, open **Attributes**, click **⋯** beside **wormpep**
   and select **Delete**.
-- Right-click the blue segment and select **CDS → Open feature details**.
+- Right-click exon 3, the blue segment, and select **CDS → Open feature
+  details**.
 - Click **⋯** beside **wormpep** and select **Delete**.
 - Close the editor.
 
-## 5. Check and export
+## 5. Check your model and export it
 
-The check results and the export are in the menu of the standard display, so
-switch to it first.
+Checking and exporting are in the menu of Apollo's standard display, so switch
+from the six-frame display first.
 
 - Open the **⋮** menu and select **Display types → LinearApolloDisplay**.
 
@@ -100,7 +120,7 @@ switch to it first.
 To edit your own files this way, see
 [Apollo on JBrowse Desktop](/docs/single-user/jbrowse-desktop).
 
-## Follow-up analysis
+## See what the restored tail does
 
 The analyses in this section were run on the exported model outside Apollo, and
 each screenshot opens its result in JBrowse.

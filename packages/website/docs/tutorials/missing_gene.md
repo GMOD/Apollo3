@@ -4,16 +4,22 @@ sidebar_position: 1
 
 import { paperDemoUrls } from '@site/src/demoUrls'
 
-# Worked example: annotating a missing gene in Trichuris trichiura
+# Annotate a missing gene
 
 Every whipworm and _Trichinella_ annotation in WormBase ParaSite has this gene
 except the one for _T. trichiura_, and the gene predictors AUGUSTUS and Helixer
 miss it there too.
 
-This example builds the _T. trichiura_ gene from a transcript that StringTie
+This tutorial builds the _T. trichiura_ gene from a transcript that StringTie
 assembled from Iso-Seq reads and exports it as GFF3.
 
 ![The finished T. trichiura gene in the Annotations track, above an empty WormBase genes track, the StringTie transcript and T. suis protein that match it, an empty Helixer track, a different AUGUSTUS gene and the Iso-Seq reads](missing_gene_final.png)
+
+In this tutorial you will learn to:
+
+- turn an assembled transcript into an Apollo annotation
+- drag an exon end to a start codon
+- add a coding sequence, name the gene and export it as GFF3
 
 <a href={paperDemoUrls.missingGene}
 className="button button--primary button--lg" target="_blank">Open the starting
@@ -21,7 +27,10 @@ view</a>
 
 Edits stay in your browser. **Apollo → Undo** reverts the last one.
 
-## 1. Create a transcript from the StringTie assembly
+## 1. Turn the StringTie transcript into an annotation
+
+Start from a transcript assembled from long reads, so you have little left to
+edit.
 
 ![The starting view, with the StringTie transcript marked](missing_gene_start.png)
 
@@ -35,17 +44,20 @@ Edits stay in your browser. **Apollo → Undo** reverts the last one.
 
 To make the model:
 
-- Right-click the transcript in **StringTie (Iso-Seq reads)**, marked in red
-  above, and select **Create Apollo annotation**.
+- Right-click the transcript boxed in red in the **StringTie (Iso-Seq reads)**
+  track and select **Create Apollo annotation**.
 - Keep **STRG.1** and **STRG.1.1** selected and click **Create**.
 
 A gene with one transcript appears in **Annotations (Trichuris trichiura)**. It
 is gray because it has no coding sequence yet.
 
-## 2. Extend the first exon to the start codon
+## 2. Drag the first exon to the start codon
 
-- Scroll down to the second view, which shows the 5′ end of the new transcript
-  base by base.
+The StringTie transcript begins just short of a start codon. Extend its first
+exon to include it.
+
+- Scroll down to the second view, which shows the 5′ end of your transcript base
+  by base.
 
 ![The 5′ end of the transcript, with the start codon marked](missing_gene_five_prime.png)
 
@@ -70,7 +82,10 @@ To move the end of the exon:
 
 The transcript and its gene now start at the first base of the **M**.
 
-## 3. Add the coding sequence
+## 3. Translate the transcript
+
+Add a coding sequence so that Apollo can show the protein your transcript
+encodes.
 
 - Right-click the transcript in the second view and select **mRNA → Add coding
   sequence**.
@@ -84,28 +99,31 @@ What changes:
 - **Protein:** the translation runs from the **M** to a stop codon and is as
   long as the _T. suis_ protein.
 
-## 4. Name the transcript and the gene
+## 4. Name your new gene
 
-The transcript and the gene have the StringTie names and IDs.
+Your annotation still has the names and IDs that StringTie gave it. Replace them
+with your own.
 
-- In the transcript editor, open the **Attributes** section.
+- Right-click your transcript, select **mRNA → Open transcript editor** and open
+  the **Attributes** section.
 - Use the **⋯** menus to delete **ID** and **\_id**, and to edit **Name** to a
   name that follows your project's convention, such as `D918_05905-like`.
-- Right-click the transcript and select **gene → Open feature details**.
-- Delete **ID** and edit **Name** the same way.
+- Right-click your transcript and select **gene → Open feature details**.
+- Delete the gene's **ID** and edit its **Name** to the name you gave the
+  transcript.
 
 Leave **source**, which becomes the source column of the GFF3.
 
-## 5. Check and export
+## 5. Check your gene and export it
 
 - Close the panel on the right and scroll back up to the first view.
 - Open the **⋮** menu beside **Annotations (Trichuris trichiura)** and select
   **View Check Results**.
 - Check that the table is empty, and click **Close**.
-- Open the same **⋮** menu, select **Export annotations**, and click
-  **Download**.
+- Open the **⋮** menu beside **Annotations (Trichuris trichiura)** again, select
+  **Export annotations**, and click **Download**.
 
-## Follow-up analysis
+## Confirm that the gene is real
 
 The analyses in this section were run on the exported model outside Apollo, and
 each screenshot opens its result in JBrowse.
@@ -126,4 +144,4 @@ each screenshot opens its result in JBrowse.
 | TBLASTX matches join the locus to the _T. muris_ and _T. suis_ genes, which shows that the DNA is shared. The reads and the aligned protein in the steps above show that it holds a gene. [Open the three-species view.](https://jbrowse.org/demos/trich/live/multiway.html) |
 
 A second missing gene, built from an aligned protein and supported by peptides,
-is in the [peptide worked example](./peptide_evidence.md).
+is in the [peptide tutorial](./peptide_evidence.md).
