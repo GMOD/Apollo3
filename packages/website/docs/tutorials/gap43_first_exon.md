@@ -11,7 +11,7 @@ In the brain, some _GAP43_ transcripts start far upstream, in an exon that
 GENCODE and RefSeq lack. It replaces the usual first exon, which holds the start
 codon, so you annotate the transcript without a coding sequence.
 
-![The whole window with the new transcript highlighted in the third row of the Annotations track. Its first exon, in a red box at the left, lies far upstream of the first exon of the other two transcripts, above the long reads and CAGE tags that start there.](gap43_first_exon_final.png)
+![The new transcript in the third row of the Annotations track, with its first exon boxed in red far upstream of where the Ensembl genes track shows GAP43 starting](gap43_first_exon_final.png)
 
 <a href={paperDemoUrls.gap43FirstExon}
 className="button button--primary button--lg" target="_blank">Open the starting
