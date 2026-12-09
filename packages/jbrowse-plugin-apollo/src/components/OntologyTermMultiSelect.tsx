@@ -310,7 +310,7 @@ function HighlightedText(props: { str: string; search: string }) {
           component="span"
           sx={{ fontWeight: part.highlight ? 'bold' : 'regular' }}
           variant="body2"
-          color="text.secondary"
+          color="textSecondary"
         >
           {part.text}
         </Typography>
