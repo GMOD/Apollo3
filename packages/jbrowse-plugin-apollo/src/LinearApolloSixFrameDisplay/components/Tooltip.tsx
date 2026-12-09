@@ -14,9 +14,9 @@ export const Tooltip = observer(function Tooltip(
   props: LinearApolloSixFrameDisplayTooltipProps,
 ) {
   const { mouseCoordinate, model } = props
-  const { apolloDragging, hoveredFeature } = model
+  const { hoveredFeature } = model
 
-  if (!(mouseCoordinate && hoveredFeature) || apolloDragging) {
+  if (!(mouseCoordinate && hoveredFeature)) {
     return
   }
   const lines = model.getGlyph(hoveredFeature.feature).getTooltipLines(model)

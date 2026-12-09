@@ -17,6 +17,7 @@ import { observer } from 'mobx-react'
 import React, { useCallback, useEffect, useState } from 'react'
 
 import { CheckResultIcon } from '../../components/CheckResultIcon'
+import { EdgeDragReadout } from '../../components/EdgeDragReadout'
 import { FeatureDensityHistogram } from '../../components/FeatureDensityHistogram'
 import {
   type Coord,
@@ -36,11 +37,12 @@ interface LinearApolloSixFrameDisplayProps {
 export const LinearApolloSixFrameDisplay = observer(
   function LinearApolloSixFrameDisplay(
     props: LinearApolloSixFrameDisplayProps,
-    apolloDragging,
   ) {
     const theme = useTheme()
     const { model } = props
     const {
+      apolloDragging,
+      draggedEdgeLocation,
       apolloRowHeight,
       contextMenuItems: getContextMenuItems,
       cursor,
@@ -176,10 +178,21 @@ export const LinearApolloSixFrameDisplay = observer(
                 style={{ cursor: cursor ?? 'default' }}
                 data-testid="overlayCanvas"
               />
-              <LinearApolloSixFrameDisplayTooltip
-                mouseCoordinate={mouseCoord}
-                model={model}
-              />
+              {apolloDragging &&
+              draggedEdgeLocation !== undefined &&
+              mouseCoord ? (
+                <EdgeDragReadout
+                  drag={apolloDragging}
+                  location={draggedEdgeLocation}
+                  mouseCoordinate={mouseCoord}
+                  session={session}
+                />
+              ) : (
+                <LinearApolloSixFrameDisplayTooltip
+                  mouseCoordinate={mouseCoord}
+                  model={model}
+                />
+              )}
               {lgv.dynamicBlocks.contentBlocks.flatMap((block) => {
                 const widthBp = lgv.bpPerPx * apolloRowHeight
                 const assembly = assemblyManager.get(block.assemblyName) as

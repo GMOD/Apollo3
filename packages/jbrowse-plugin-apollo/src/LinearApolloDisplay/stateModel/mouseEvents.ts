@@ -6,7 +6,7 @@ import {
 import type PluginManager from '@jbrowse/core/PluginManager'
 import type { AnyConfigurationSchemaType } from '@jbrowse/core/configuration'
 import type { MenuItem } from '@jbrowse/core/ui'
-import { doesIntersect2 } from '@jbrowse/core/util'
+import { doesIntersect2, getSession } from '@jbrowse/core/util'
 import { type Instance, addDisposer } from '@jbrowse/mobx-state-tree'
 import type { LinearGenomeViewModel } from '@jbrowse/plugin-linear-genome-view'
 import { autorun } from 'mobx'
@@ -15,6 +15,8 @@ import type { CSSProperties } from 'react'
 import {
   type Edge,
   getContextMenuItemsForFeature,
+  getDraggedEdgeLocation,
+  getLocationChangesProblem,
   getPropagatedLocationChanges,
   isCDSFeature,
   isExonFeature,
@@ -92,6 +94,15 @@ export function mouseEventsModelIntermediateFactory(
           return []
         }
         return self.getFeaturesAtPosition(assemblyName, refName, row, bp)
+      },
+      /** Where the edge being dragged would land, if one is being dragged */
+      get draggedEdgeLocation() {
+        const { apolloDragging, lgv } = self
+        if (!apolloDragging) {
+          return
+        }
+        const region = lgv.displayedRegions[apolloDragging.start.regionNumber]
+        return getDraggedEdgeLocation(apolloDragging, region)
       },
     }))
     .actions((self) => ({
@@ -187,50 +198,59 @@ export function mouseEventsModelFactory(
           if (!self.apolloDragging) {
             throw new Error('endDrag() called with no current drag in progress')
           }
-          const { current, edge, feature, start, shrinkParent } =
-            self.apolloDragging
-          // don't do anything if it was only dragged a tiny bit
-          if (Math.abs(current.x - start.x) <= 4) {
-            self.setDragging()
-            self.setCursor()
-            return
-          }
-          const { displayedRegions } = self.lgv
-          const region = displayedRegions[start.regionNumber]
-          const assembly = self.getAssemblyId(region.assemblyName) as string
-          const changes = getPropagatedLocationChanges(
-            feature,
-            current.edgeBp,
-            edge,
-            shrinkParent,
-            self.session,
-          )
-
-          const change: LocationEndChange | LocationStartChange =
-            edge === 'max'
-              ? new LocationEndChange({
-                  typeName: 'LocationEndChange',
-                  changedIds: changes.map((c) => c.featureId),
-                  changes: changes.map((c) => ({
-                    featureId: c.featureId,
-                    oldEnd: c.oldLocation,
-                    newEnd: c.newLocation,
-                  })),
-                  assembly,
-                })
-              : new LocationStartChange({
-                  typeName: 'LocationStartChange',
-                  changedIds: changes.map((c) => c.featureId),
-                  changes: changes.map((c) => ({
-                    featureId: c.featureId,
-                    oldStart: c.oldLocation,
-                    newStart: c.newLocation,
-                  })),
-                  assembly,
-                })
-          void self.changeManager.submit(change)
+          const { draggedEdgeLocation } = self
+          const { edge, feature, start, shrinkParent } = self.apolloDragging
           self.setDragging()
           self.setCursor()
+          if (
+            draggedEdgeLocation !== undefined &&
+            draggedEdgeLocation !== feature[edge]
+          ) {
+            const { displayedRegions } = self.lgv
+            const region = displayedRegions[start.regionNumber]
+            const assembly = self.getAssemblyId(region.assemblyName) as string
+            const changes = getPropagatedLocationChanges(
+              feature,
+              draggedEdgeLocation,
+              edge,
+              shrinkParent,
+              self.session,
+            )
+
+            const problem = getLocationChangesProblem(
+              feature,
+              changes,
+              edge,
+              self.session,
+            )
+            if (problem) {
+              getSession(self).notify(`Edge not moved: ${problem}`, 'warning')
+            } else {
+              const change: LocationEndChange | LocationStartChange =
+                edge === 'max'
+                  ? new LocationEndChange({
+                      typeName: 'LocationEndChange',
+                      changedIds: changes.map((c) => c.featureId),
+                      changes: changes.map((c) => ({
+                        featureId: c.featureId,
+                        oldEnd: c.oldLocation,
+                        newEnd: c.newLocation,
+                      })),
+                      assembly,
+                    })
+                  : new LocationStartChange({
+                      typeName: 'LocationStartChange',
+                      changedIds: changes.map((c) => c.featureId),
+                      changes: changes.map((c) => ({
+                        featureId: c.featureId,
+                        oldStart: c.oldLocation,
+                        newStart: c.newLocation,
+                      })),
+                      assembly,
+                    })
+              void self.changeManager.submit(change)
+            }
+          }
         },
       }
     })
@@ -383,13 +403,10 @@ export function mouseEventsModelFactory(
                   )
                 }
                 if (apolloDragging) {
-                  const {
-                    current,
-                    start,
-                    feature: dragFeature,
-                  } = apolloDragging
-                  const dragMin = Math.min(current.edgeBp, start.edgeBp)
-                  const dragMax = Math.max(current.edgeBp, start.edgeBp)
+                  const { edge, start, feature: dragFeature } = apolloDragging
+                  const location = self.draggedEdgeLocation ?? dragFeature[edge]
+                  const dragMin = Math.min(location, dragFeature[edge])
+                  const dragMax = Math.max(location, dragFeature[edge])
                   if (
                     block.refName === start.refName &&
                     doesIntersect2(block.start, block.end, dragMin, dragMax)
