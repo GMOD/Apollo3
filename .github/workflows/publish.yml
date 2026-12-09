@@ -105,11 +105,21 @@ jobs:
       environment: prod
     # Environment secrets only reach a called workflow through `inherit`
     secrets: inherit # zizmor: ignore[secrets-inherit]
+  # Deploys the website, including the release's blog post, once the release is
+  # on NPM
+  website:
+    needs: [publish-npm]
+    permissions:
+      contents: read
+    uses: ./.github/workflows/website.yml
+    secrets:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
   # Creates a draft GitHub release from the release's blog post, to be checked
-  # and published by hand. Runs after the deploy so the link to the post works.
+  # and published by hand. Runs after the deploys so the link to the post works.
   github-release:
     name: Create draft GitHub release
-    needs: [deploy]
+    needs: [deploy, website]
     runs-on: ubuntu-latest
     permissions:
       contents: write # create the release
