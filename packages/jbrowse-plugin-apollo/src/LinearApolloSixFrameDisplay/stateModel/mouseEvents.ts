@@ -178,82 +178,91 @@ export function mouseEventsModelFactory(
       return []
     },
   }))
-    .actions((self) => ({
-      // explicitly pass in a feature in case it's not the same as the one in
-      // mousePosition (e.g. if features are drawn overlapping).
-      startDrag(
-        mousePosition: MousePositionWithFeature,
-        feature: AnnotationFeature,
-        edge: Edge,
-        shrinkParent = false,
-      ) {
-        self.apolloDragging = {
-          start: mousePosition,
-          current: mousePosition,
-          feature,
-          edge,
-          shrinkParent,
+    .actions((self) => {
+      function cancelDragListener(event: KeyboardEvent) {
+        if (event.key === 'Escape') {
+          self.setDragging()
         }
-      },
-      endDrag() {
-        if (!self.apolloDragging) {
-          throw new Error('endDrag() called with no current drag in progress')
-        }
-        const { draggedEdgeLocation } = self
-        const { edge, feature, start, shrinkParent } = self.apolloDragging
-        self.setDragging()
-        self.setCursor()
-        if (
-          draggedEdgeLocation !== undefined &&
-          draggedEdgeLocation !== feature[edge]
+      }
+      return {
+        // explicitly pass in a feature in case it's not the same as the one in
+        // mousePosition (e.g. if features are drawn overlapping).
+        startDrag(
+          mousePosition: MousePositionWithFeature,
+          feature: AnnotationFeature,
+          edge: Edge,
+          shrinkParent = false,
         ) {
-          const { displayedRegions } = self.lgv
-          const region = displayedRegions[start.regionNumber]
-          const assembly = self.getAssemblyId(region.assemblyName) as string
-          const changes = getPropagatedLocationChanges(
+          globalThis.addEventListener('keydown', cancelDragListener, true)
+          self.apolloDragging = {
+            start: mousePosition,
+            current: mousePosition,
             feature,
-            draggedEdgeLocation,
             edge,
             shrinkParent,
-            self.session,
-          )
-
-          const problem = getLocationChangesProblem(
-            feature,
-            changes,
-            edge,
-            self.session,
-          )
-          if (problem) {
-            getSession(self).notify(`Edge not moved: ${problem}`, 'warning')
-          } else {
-            const change: LocationEndChange | LocationStartChange =
-              edge === 'max'
-                ? new LocationEndChange({
-                    typeName: 'LocationEndChange',
-                    changedIds: changes.map((c) => c.featureId),
-                    changes: changes.map((c) => ({
-                      featureId: c.featureId,
-                      oldEnd: c.oldLocation,
-                      newEnd: c.newLocation,
-                    })),
-                    assembly,
-                  })
-                : new LocationStartChange({
-                    typeName: 'LocationStartChange',
-                    changedIds: changes.map((c) => c.featureId),
-                    changes: changes.map((c) => ({
-                      featureId: c.featureId,
-                      oldStart: c.oldLocation,
-                      newStart: c.newLocation,
-                    })),
-                    assembly,
-                  })
-            void self.changeManager.submit(change)
           }
-        }
-      },
-    }))
+        },
+        endDrag() {
+          globalThis.removeEventListener('keydown', cancelDragListener, true)
+          if (!self.apolloDragging) {
+            throw new Error('endDrag() called with no current drag in progress')
+          }
+          const { draggedEdgeLocation } = self
+          const { edge, feature, start, shrinkParent } = self.apolloDragging
+          self.setDragging()
+          self.setCursor()
+          if (
+            draggedEdgeLocation !== undefined &&
+            draggedEdgeLocation !== feature[edge]
+          ) {
+            const { displayedRegions } = self.lgv
+            const region = displayedRegions[start.regionNumber]
+            const assembly = self.getAssemblyId(region.assemblyName) as string
+            const changes = getPropagatedLocationChanges(
+              feature,
+              draggedEdgeLocation,
+              edge,
+              shrinkParent,
+              self.session,
+            )
+
+            const problem = getLocationChangesProblem(
+              feature,
+              changes,
+              edge,
+              self.session,
+            )
+            if (problem) {
+              getSession(self).notify(`Edge not moved: ${problem}`, 'warning')
+            } else {
+              const change: LocationEndChange | LocationStartChange =
+                edge === 'max'
+                  ? new LocationEndChange({
+                      typeName: 'LocationEndChange',
+                      changedIds: changes.map((c) => c.featureId),
+                      changes: changes.map((c) => ({
+                        featureId: c.featureId,
+                        oldEnd: c.oldLocation,
+                        newEnd: c.newLocation,
+                      })),
+                      assembly,
+                    })
+                  : new LocationStartChange({
+                      typeName: 'LocationStartChange',
+                      changedIds: changes.map((c) => c.featureId),
+                      changes: changes.map((c) => ({
+                        featureId: c.featureId,
+                        oldStart: c.oldLocation,
+                        newStart: c.newLocation,
+                      })),
+                      assembly,
+                    })
+              void self.changeManager.submit(change)
+            }
+          }
+        },
+      }
+    })
     .actions((self) => ({
       onMouseDown(event: CanvasMouseEvent) {
         const mousePosition = self.getMousePosition(event)
