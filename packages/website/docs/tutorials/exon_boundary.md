@@ -1,15 +1,18 @@
 ---
-sidebar_label: Frameshift in six-frame view
+sidebar_label: Fix a frameshift
 sidebar_position: 5
 ---
 
 import { paperDemoUrls } from '@site/src/demoUrls'
 
-# Fix a splice site that causes a frameshift in a parasitic worm gene
+# Fix a frameshifting splice site in a parasitic worm gene
 
 The WormBase model of the _Onchocerca volvulus_ gene OVOC1304 starts its last
 exon two bases off. The resulting frameshift cuts the protein short. Fix it in
-the six-frame display, which works like the frame lines in Artemis.
+the six-frame display.
+
+In that display each row is one reading frame, and black marks are stop codons.
+An exon sits in the row of its frame.
 
 ![The corrected OVOC1304 model in the six-frame display, above the reference sequence](exon_boundary_final.png)
 
@@ -49,7 +52,7 @@ now needs a stop codon:
 
 ![Exon 3 extended to the stop codon](exon_boundary_extended.png)
 
-## 3. Verify your protein
+## 3. Check your protein in the transcript editor
 
 - Click the blue exon to open the transcript editor.
 - Check that every splice site label is green.
@@ -75,12 +78,60 @@ now needs a stop codon:
   empty. Click **Close**.
 - In the same **⋮** menu, select **Export annotations** and click **Download**.
 
+## 6. Load your exported model as a track
+
+The protein viewers work on ordinary gene tracks, so reopen your export as one.
+
+- Select **Tools → Plugin store** and install **Protein3d** and **MsaView**.
+- Select **File → Open track**, click **File** under **Main file**, choose your
+  GFF3 and click **Add**.
+- Right-click the gene in this new track and point to **Launch**.
+
+![The exported gene open as a new track, with its right-click menu open on Launch](exon_boundary_view_launch.png)
+
+## 7. Explore your protein in 3D
+
+- Download
+  <a href="/tutorials/ovoc1304/ovoc1304_predicted_structure.pdb" download>the
+  predicted structure</a>.
+- Right-click the gene in your exported track and select **Launch → Protein
+  view...**.
+- On the **Your file or URL** tab, choose the structure file and click **Launch
+  3D protein structure view**.
+
+![The corrected gene beside the predicted structure of its protein, a bundle of helices](exon_boundary_view_structure.png)
+
+## 8. See what your fix restored
+
+- Download <a href="/tutorials/ovoc1304/ovoc1304_orthologs.aln.fa" download>the
+  ortholog alignment</a>.
+- Right-click the gene in your exported track and select **Launch → MSA
+  view...**.
+- On the **Manual upload** tab, choose the file and click **Submit**.
+- Drag the alignment to its right end.
+
+The old WormBase protein (second row) breaks off. Yours continues, like every
+other species:
+
+![The end of the alignment. The WormBase row stops short, and the corrected protein and five orthologs continue](exon_boundary_view_alignment.png)
+
 To edit your own files this way, see
 [Apollo on JBrowse Desktop](/docs/single-user/jbrowse-desktop).
 
-## See what the restored tail does
+## Why this model is right
 
-These analyses were run outside Apollo. Click a picture to open it.
+These analyses were run outside Apollo.
+
+**RNA-seq reads splice at your corrected site.**
+
+[![The splice acceptor at base level, with the related proteins and spliced RNA-seq reads](exon_boundary_followup_reads.png)](https://jbrowse.org/demos/trich/live/ovoc1304_splice.html)
+
+**The tail is conserved from worms to human.**
+
+[![The last 33 residues of the corrected protein aligned with its orthologs from worms to human; the WormBase protein diverges at residue 65 and stops short](exon_boundary_followup_alignment.png)](https://jbrowse.org/demos/trich/live/ovoc1304_msa.html)
+
+<details>
+<summary>More evidence</summary>
 
 **The restored tail (orange) completes a two-helix hairpin.** In humans, a
 variant at residue 78 (red) causes the disease MEDS1; the worms have a different
@@ -92,14 +143,8 @@ amino acid there. The prediction is only moderately confident.
 
 [![The Boltz predictions of the corrected worm protein, green, and of human IER3IP1, purple, superposed, with residue 78 in red](exon_boundary_followup_superposed.png)](https://jbrowse.org/demos/trich/live/ovoc1304_superposed.html)
 
-**The tail is conserved from worms to human.**
-
-[![The last 33 residues of the corrected protein aligned with its orthologs from worms to human; the WormBase protein diverges at residue 65 and stops short](exon_boundary_followup_alignment.png)](https://jbrowse.org/demos/trich/live/ovoc1304_msa.html)
-
-**RNA-seq reads splice at your corrected site.**
-
-[![The splice acceptor at base level, with the related proteins and spliced RNA-seq reads](exon_boundary_followup_reads.png)](https://jbrowse.org/demos/trich/live/ovoc1304_splice.html)
-
 **Two gene predictors, AUGUSTUS and Helixer, both miss it.**
 
 [![The corrected and WormBase models above the miniprot, RNA-seq, Helixer and AUGUSTUS tracks](exon_boundary_followup_predictors.png)](https://jbrowse.org/demos/trich/live/ovoc1304.html)
+
+</details>

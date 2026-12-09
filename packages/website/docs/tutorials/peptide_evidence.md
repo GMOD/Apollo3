@@ -1,5 +1,5 @@
 ---
-sidebar_label: Peptide evidence
+sidebar_label: Use peptide evidence
 sidebar_position: 6
 ---
 
@@ -7,12 +7,9 @@ import { paperDemoUrls } from '@site/src/demoUrls'
 
 # Use peptides to rebuild a truncated gene and find a missing one
 
-Peptides found by mass spectrometry show where protein is encoded. Here,
-peptides from the mouse whipworm _T. muris_ reveal a gene in the human whipworm
-_T. trichiura_ that is missing most of its protein, and a second gene that is
-missing altogether.
-
-![Proteins are digested into peptides, and a mass spectrometer measures them](peptide_workflow.svg)
+Protein fragments (peptides) from the mouse whipworm _T. muris_ match places in
+the human whipworm genome where WormBase has only part of a gene, or none. Use
+them to fix one gene and add another.
 
 ![The rebuilt TTRE1953 in the Annotations track, above the WormBase model, the StringTie transcripts, the aligned T. muris protein, the peptides and the RNA-seq coverage](peptide_ttre1953_final.png)
 
@@ -23,6 +20,8 @@ view</a>
 Edits stay in your browser. **Apollo → Undo** reverts the last one.
 
 ## 1. Find the peptides outside TTRE1953
+
+![Proteins are digested into peptides, and a mass spectrometer measures them](peptide_workflow.svg)
 
 Every peptide (boxed) lies outside the WormBase model of TTRE1953. The aligned
 protein and the StringTie transcripts span both.
@@ -49,8 +48,8 @@ the least certain part, with no peptide to support it.
 ## 4. Name your rebuilt gene
 
 - Right-click your transcript and select **mRNA → Open transcript editor**.
-- Expand **Attributes**, then use the **⋯** menus to delete **ID** and **\_id**,
-  and set **Name** to `TTRE1953_t1`.
+- Expand **Attributes**, then use the **⋯** menus to delete the copied StringTie
+  IDs (**ID** and **\_id**), and set **Name** to `TTRE1953_t1`.
 - Right-click the transcript and select **gene → Open feature details**.
 - Delete **ID** and set **Name** to `TTRE1953`.
 
@@ -73,8 +72,13 @@ view</a>
 
 ![The second locus, with the aligned T. muris protein marked](peptide_missing_gene_evidence.png)
 
+### Create the gene
+
 - Right-click **TMUE_3000011388** in **T. muris proteins (miniprot)**, select
   **Create Apollo annotation** and click **Create**.
+
+### Remove the alignment details it copied
+
 - Right-click the new gene and select **mRNA → Open transcript editor**. Expand
   **Attributes**, delete **score**, **rank**, **identity**, **positive**,
   **Target** and **ID**, and set **Name** to `TMUE_3000011388-like`.
@@ -82,15 +86,18 @@ view</a>
   **score**, **rank**, **identity**, **Target** and **Name**.
 - Right-click the gene, select **gene → Open feature details** and set **name**
   and **gene_name** to `TMUE_3000011388-like`.
+
+### Check and export
+
 - Open the **⋮** menu beside **Annotations (Trichuris trichiura)** and select
   **View Check Results**. The table should be empty. Click **Close**.
 - In the same **⋮** menu, select **Export annotations** and click **Download**.
 
 ![The finished gene model above the evidence](peptide_missing_gene_final.png)
 
-## Test both genes further
+## Why this model is right
 
-These analyses were run outside Apollo. Click a picture to open it.
+These analyses were run outside Apollo.
 
 **TTRE1953: RNA-seq supports every intron**, and the added exons are conserved.
 
@@ -100,7 +107,8 @@ These analyses were run outside Apollo. Click a picture to open it.
 
 [![The new transthyretin-like gene with its peptides, conservation and RNA-seq](peptide_evidence_followup_ttr_like.png)](https://jbrowse.org/demos/trich/live/ttr_like.html)
 
-## Learn how the peptides were mapped
+<details>
+<summary>Data sources</summary>
 
 - Spectra from two public _T. muris_ datasets (PRIDE PXD006344 and PXD008387)
   were searched with Comet.
@@ -108,3 +116,5 @@ These analyses were run outside Apollo. Click a picture to open it.
   placed each peptide.
 - The track keeps exact matches only. It shows that _T. trichiura_ encodes a
   peptide, not that it makes the protein.
+
+</details>

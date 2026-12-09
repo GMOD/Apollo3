@@ -1,5 +1,5 @@
 ---
-sidebar_label: Misplaced intron, protein in 3D
+sidebar_label: Fix a misplaced intron
 sidebar_position: 2
 ---
 
@@ -55,8 +55,8 @@ the transcript editor shows 1,049 residues.
 ## 4. Name your corrected gene
 
 - Right-click your transcript and select **mRNA → Open transcript editor**.
-- Expand **Attributes**, then use the **⋯** menus to delete **ID** and **\_id**,
-  and set **Name** to `TTRE4102_t1`.
+- Expand **Attributes**, then use the **⋯** menus to delete the copied StringTie
+  IDs (**ID** and **\_id**), and set **Name** to `TTRE4102_t1`.
 - Right-click the transcript and select **gene → Open feature details**.
 - Delete **ID** and set **Name** to `TTRE4102`.
 
@@ -108,13 +108,20 @@ lacks this region, which is conserved from whipworm to human.
 
 ![The gene beside the alignment around residue 166, where all six proteins are nearly identical](ttre4102_view_alignment.png)
 
-## Test your correction further
+## Why this model is right
 
-These analyses were run outside Apollo. Click a picture to open it.
+These analyses were run outside Apollo.
+
+**Independent short reads splice your intron, not the WormBase one.**
+
+[![RNA-seq reads grouped into spliced and unspliced. The spliced reads use the corrected intron, and the unspliced reads stop 1 or 2 bases into it](ttre4102_followup_reads.png)](https://jbrowse.org/demos/trich/live/ttre4102_intron.html)
 
 **The restored part (orange) holds most of the active site (red).**
 
 [![The predicted structure of the corrected protein, with the part the WormBase model lacks in orange and the active-site residues in red](ttre4102_followup_core.png)](https://jbrowse.org/demos/trich/live/ttre4102_structure.html)
+
+<details>
+<summary>More evidence</summary>
 
 **It superposes on the _T. muris_ model and on human furin.**
 
@@ -124,6 +131,4 @@ These analyses were run outside Apollo. Click a picture to open it.
 
 [![The corrected protein aligned with its orthologs, with the WormBase row empty over the part it lacks](ttre4102_followup_alignment.png)](https://jbrowse.org/demos/trich/live/ttre4102_msa_missing.html)
 
-**Independent short reads splice your intron, not the WormBase one.**
-
-[![RNA-seq reads grouped into spliced and unspliced. The spliced reads use the corrected intron, and the unspliced reads stop 1 or 2 bases into it](ttre4102_followup_reads.png)](https://jbrowse.org/demos/trich/live/ttre4102_intron.html)
+</details>

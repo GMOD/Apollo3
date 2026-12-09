@@ -698,12 +698,21 @@ const pangenomeDuplicationSessionSpec = {
   ],
 }
 
+// The tutorials need JBrowse 5 and the Apollo v2 plugin, which /paper_2026/
+// does not serve yet
+function buildTutorialUrl(params: Record<string, string>) {
+  return buildUrl('https://jbrowse.org/demos/trich/apollo/index.html', {
+    config: 'config_live.json',
+    ...params,
+  })
+}
+
 export const paperDemoUrls = {
   multiGenomeCuration: buildUrl('/paper_2026/', {
     session: `spec-${JSON.stringify(multiGenomeCurationSessionSpec)}`,
     apolloFeatures: multiGenomeCurationApolloFeatures,
   }),
-  missingGene: buildUrl('/paper_2026/', {
+  missingGene: buildTutorialUrl({
     session: `spec-${JSON.stringify(missingGeneSessionSpec)}`,
   }),
   deepEvidence: buildUrl('/paper_2026/', {
@@ -719,28 +728,28 @@ export const paperDemoUrls = {
     password: 'ViCZj',
     apolloFeatures: singleLocalGenomeApolloFeatures,
   }),
-  geneModelCorrection: buildUrl('/paper_2026/', {
+  geneModelCorrection: buildTutorialUrl({
     session: `spec-${JSON.stringify(geneModelCorrectionSessionSpec)}`,
   }),
-  alternativeFirstExon: buildUrl('/paper_2026/', {
+  alternativeFirstExon: buildTutorialUrl({
     session: `spec-${JSON.stringify(alternativeFirstExonSessionSpec)}`,
     apolloFeatures: alternativeFirstExonApolloFeatures,
   }),
-  gap43FirstExon: buildUrl('/paper_2026/', {
+  gap43FirstExon: buildTutorialUrl({
     session: `spec-${JSON.stringify(gap43FirstExonSessionSpec)}`,
     apolloFeatures: gap43FirstExonApolloFeatures,
   }),
-  exonBoundary: buildUrl('/paper_2026/', {
+  exonBoundary: buildTutorialUrl({
     session: `spec-${JSON.stringify(exonBoundarySessionSpec)}`,
     apolloFeatures: exonBoundaryApolloFeatures,
   }),
-  missingGenePeptides: buildUrl('/paper_2026/', {
+  missingGenePeptides: buildTutorialUrl({
     session: `spec-${JSON.stringify(missingGenePeptidesSessionSpec)}`,
   }),
-  truncatedGenePeptides: buildUrl('/paper_2026/', {
+  truncatedGenePeptides: buildTutorialUrl({
     session: `spec-${JSON.stringify(truncatedGenePeptidesSessionSpec)}`,
   }),
-  pangenomeDuplication: buildUrl('/paper_2026/', {
+  pangenomeDuplication: buildTutorialUrl({
     session: `spec-${JSON.stringify(pangenomeDuplicationSessionSpec)}`,
   }),
 }

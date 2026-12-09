@@ -1,5 +1,5 @@
 ---
-sidebar_label: Pangenome duplication (RAD52)
+sidebar_label: Annotate a duplicated gene
 sidebar_position: 7
 ---
 
@@ -55,7 +55,8 @@ The protein's DNA-binding domain now appears twice:
 ## 5. Name your gene and export it
 
 - In the transcript editor, expand **Attributes**, then use the **⋯** menus to
-  delete **ID** and **\_id**, and set **Name** to `RAD52-dup`.
+  delete the copied StringTie IDs (**ID** and **\_id**), and set **Name** to
+  `RAD52-dup`.
 - Right-click the transcript and select **gene → Open feature details**.
 - Delete **ID** and set **Name** to `RAD52`.
 - Close the right panel.
@@ -63,7 +64,8 @@ The protein's DNA-binding domain now appears twice:
   **View Check Results**. The table should be empty. Click **Close**.
 - In the same **⋮** menu, select **Export annotations** and click **Download**.
 
-## Trace the data
+<details>
+<summary>Data sources</summary>
 
 - **Genome:** HG02965 haplotype 2, Human Pangenome Reference Consortium release
   2 (GCA_042031845.1), CM087394.1:913,901-1,019,000.
@@ -74,3 +76,5 @@ The protein's DNA-binding domain now appears twice:
   5g).
 - **Limit:** the reads show that the transcript exists, not that the protein is
   made.
+
+</details>

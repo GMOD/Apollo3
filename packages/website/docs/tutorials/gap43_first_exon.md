@@ -1,5 +1,5 @@
 ---
-sidebar_label: Non-coding transcript (GAP43)
+sidebar_label: Add a non-coding transcript
 sidebar_position: 4
 ---
 
@@ -83,9 +83,9 @@ In the transcript editor, expand **Attributes** and use the **⋯** menus to:
 
 ![The whole GAP43 gene, with the new transcript highlighted in the third row of the Annotations track and its first exon in a red box at the left end. Junction arcs in the PacBio and ONT tracks join the new exon to exon 2.](gap43_first_exon_overview.png)
 
-## See whether and where the new exon is used
+## Why this model is right
 
-These analyses were run outside Apollo. Click a picture to open it.
+These analyses were run outside Apollo.
 
 **Long reads start at a CAGE peak in the new exon.**
 
@@ -95,6 +95,11 @@ These analyses were run outside Apollo. Click a picture to open it.
 
 [![The whole gene with the new transcript, PacBio reads, Ribo-seq and PhyloCSF forward tracks](gap43_first_exon_followup_coding.png)](https://jbrowse.org/demos/trich/live/gap43_coding.html)
 
+<details>
+<summary>More evidence</summary>
+
 **It is used almost only in brain cortex**, and even there by few reads.
 
 ![The share of GTEx samples with a short read spliced from the new exon to exon 2, by brain region and for all other tissues together](gap43_first_exon_followup_tissues.png)
+
+</details>

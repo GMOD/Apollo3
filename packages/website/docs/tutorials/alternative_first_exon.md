@@ -1,5 +1,5 @@
 ---
-sidebar_label: Alternative first exon (IFT25)
+sidebar_label: Add an alternative first exon
 sidebar_position: 3
 ---
 
@@ -66,7 +66,7 @@ On your copy, the highlighted transcript:
 GENCODE lists this transcript as IFT25-209. The demo's Ensembl track leaves it
 out so that you can build it.
 
-## See where the new exon is used
+## Why this model is right
 
 These analyses were run outside Apollo.
 
