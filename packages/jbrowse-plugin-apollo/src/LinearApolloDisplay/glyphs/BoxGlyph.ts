@@ -58,13 +58,13 @@ function drawDragPreview(
   row: number,
   block: ContentBlock,
 ) {
-  const { apolloDragging, theme } = display
-  if (!apolloDragging) {
+  const { apolloDragging, draggedEdgeLocation, theme } = display
+  if (!apolloDragging || draggedEdgeLocation === undefined) {
     return
   }
-  const { current, start } = apolloDragging
-  const min = Math.min(current.edgeBp, start.edgeBp)
-  const max = Math.max(current.edgeBp, start.edgeBp)
+  const { edge, feature: dragFeature } = apolloDragging
+  const min = Math.min(draggedEdgeLocation, dragFeature[edge])
+  const max = Math.max(draggedEdgeLocation, dragFeature[edge])
 
   const [top, left, width, height] = getFeatureBox(
     display,

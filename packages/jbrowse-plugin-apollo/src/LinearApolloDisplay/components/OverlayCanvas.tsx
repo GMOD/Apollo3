@@ -21,6 +21,7 @@ export const OverlayCanvas = observer(function OverlayCanvas(
   const { model } = props
   const {
     apolloDragging,
+    draggedEdgeLocation,
     cursor,
     isShown,
     onMouseDown,
@@ -66,9 +67,10 @@ export const OverlayCanvas = observer(function OverlayCanvas(
         style={{ cursor: cursor ?? 'default' }}
         data-testid="overlayCanvas"
       />
-      {apolloDragging && mouseCoord ? (
+      {apolloDragging && draggedEdgeLocation !== undefined && mouseCoord ? (
         <EdgeDragReadout
           drag={apolloDragging}
+          location={draggedEdgeLocation}
           mouseCoordinate={mouseCoord}
           session={session}
         />

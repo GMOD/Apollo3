@@ -14,6 +14,7 @@ import { changeHandlers } from '../session/changeHandlers'
 
 import {
   type Edge,
+  getDraggedEdgeLocation,
   getEdgeDragReadout,
   getLocationChangesProblem,
   getPropagatedLocationChanges,
@@ -463,40 +464,110 @@ describe('getEdgeDragReadout', () => {
     const features = indexFeatures(createGene())
     const exon = getFeature(features, 'exon6')
     const drag = { feature: exon, shrinkParent: true }
-    expect(
-      getEdgeDragReadout({ ...drag, edge: 'min', current: { edgeBp: 13 } }),
-    ).toEqual(['exon start: 13 → 14'])
-    expect(
-      getEdgeDragReadout({ ...drag, edge: 'max', current: { edgeBp: 17 } }),
-    ).toEqual(['exon end: 15 → 17'])
-    expect(
-      getEdgeDragReadout({ ...drag, edge: 'max', current: { edgeBp: 15 } }),
-    ).toEqual(['exon end: 15 → 15'])
+    expect(getEdgeDragReadout({ ...drag, edge: 'min' }, 13)).toEqual([
+      'exon start: 13 → 14',
+    ])
+    expect(getEdgeDragReadout({ ...drag, edge: 'max' }, 17)).toEqual([
+      'exon end: 15 → 17',
+    ])
+    expect(getEdgeDragReadout({ ...drag, edge: 'max' }, 15)).toEqual([
+      'exon end: 15 → 15',
+    ])
   })
 
   it('calls the 5′ edge of a reverse-strand feature its start', () => {
     const features = indexFeatures(createGene(-1))
     const drag = { feature: getFeature(features, 'exon6'), shrinkParent: true }
-    expect(
-      getEdgeDragReadout({ ...drag, edge: 'max', current: { edgeBp: 17 } }),
-    ).toEqual(['exon start: 15 → 17'])
-    expect(
-      getEdgeDragReadout({ ...drag, edge: 'min', current: { edgeBp: 13 } }),
-    ).toEqual(['exon end: 13 → 14'])
+    expect(getEdgeDragReadout({ ...drag, edge: 'max' }, 17)).toEqual([
+      'exon start: 15 → 17',
+    ])
+    expect(getEdgeDragReadout({ ...drag, edge: 'min' }, 13)).toEqual([
+      'exon end: 13 → 14',
+    ])
   })
 
   it('says why the edge will not move', () => {
     const features = indexFeatures(createGene())
+    const exon = getFeature(features, 'exon6')
     expect(
-      getEdgeDragReadout({
-        feature: getFeature(features, 'exon6'),
-        edge: 'max',
-        current: { edgeBp: 23 },
-        shrinkParent: true,
-      }),
+      getEdgeDragReadout(
+        { feature: exon, edge: 'max', shrinkParent: true },
+        23,
+      ),
     ).toEqual([
       'exon end: 15 → 23',
       'Will not move: the exon would come within 2 bp of the neighbouring exon',
     ])
+  })
+})
+
+/** A drag of a feature's start edge that began in region 0 */
+function drag(
+  edgeFeature: AnnotationFeature,
+  startX: number,
+  current: { x: number; edgeBp: number; regionNumber?: number },
+) {
+  return {
+    feature: edgeFeature,
+    edge: 'min' as const,
+    shrinkParent: true,
+    start: { x: startX, regionNumber: 0 },
+    current: { regionNumber: 0, ...current },
+  }
+}
+
+describe('getDraggedEdgeLocation', () => {
+  const region = { start: 0, end: 100 }
+
+  it('goes to the base boundary nearest the pointer', () => {
+    const exon = getFeature(indexFeatures(createGene()), 'exon6')
+    expect(
+      getDraggedEdgeLocation(drag(exon, 120, { x: 150, edgeBp: 15 }), region),
+    ).toBe(15)
+  })
+
+  it('stays put until the pointer has moved more than 4px', () => {
+    const exon = getFeature(indexFeatures(createGene()), 'exon6')
+    expect(
+      getDraggedEdgeLocation(drag(exon, 120, { x: 124, edgeBp: 13 }), region),
+    ).toBe(12)
+    expect(
+      getDraggedEdgeLocation(drag(exon, 120, { x: 116, edgeBp: 11 }), region),
+    ).toBe(12)
+    expect(
+      getDraggedEdgeLocation(drag(exon, 120, { x: 125, edgeBp: 13 }), region),
+    ).toBe(13)
+  })
+
+  it('stops at the ends of the region', () => {
+    const exon = getFeature(indexFeatures(createGene()), 'exon6')
+    expect(
+      getDraggedEdgeLocation(drag(exon, 120, { x: 0, edgeBp: -7 }), region),
+    ).toBe(0)
+    expect(
+      getDraggedEdgeLocation(drag(exon, 120, { x: 999, edgeBp: 130 }), {
+        start: 0,
+        end: 30,
+      }),
+    ).toBe(30)
+  })
+
+  it('stops at the side of the region the pointer left by', () => {
+    const exon = getFeature(indexFeatures(createGene()), 'exon6')
+    const intoNextRegion = drag(exon, 120, {
+      x: 999,
+      edgeBp: 3,
+      regionNumber: 1,
+    })
+    expect(getDraggedEdgeLocation(intoNextRegion, { start: 0, end: 30 })).toBe(
+      30,
+    )
+    expect(
+      getDraggedEdgeLocation(intoNextRegion, {
+        start: 0,
+        end: 30,
+        reversed: true,
+      }),
+    ).toBe(0)
   })
 })

@@ -1,4 +1,5 @@
 import type { AnnotationFeature } from '@apollo-annotation/mst'
+import type { Region } from '@jbrowse/core/util'
 import type { LinearGenomeViewModel } from '@jbrowse/plugin-linear-genome-view'
 
 import type { ApolloSessionModel } from '../session'
@@ -260,20 +261,52 @@ export function getLocationChangesProblem(
 export interface EdgeDrag {
   feature: AnnotationFeature
   edge: Edge
-  current: { edgeBp: number }
+  start: Pick<MousePosition, 'x' | 'regionNumber'>
+  current: Pick<MousePosition, 'x' | 'edgeBp' | 'regionNumber'>
   shrinkParent: boolean
 }
 
+/** How far, in pixels, the pointer must move before a press on an edge drags it */
+const dragThresholdPx = 4
+
 /**
- * What to show while a feature edge is dragged: where the edge would land,
- * 1-based as the exon table shows it, and why it won't move there if it won't
+ * Where a dragged feature edge would land: the base boundary nearest the
+ * pointer, kept within the displayed region the drag started in. Until the
+ * pointer has moved more than a few pixels the edge stays where it is, so
+ * pressing on an edge without dragging it doesn't move it.
+ */
+export function getDraggedEdgeLocation(
+  { current, edge, feature, start }: EdgeDrag,
+  region: Pick<Region, 'start' | 'end' | 'reversed'>,
+) {
+  if (Math.abs(current.x - start.x) <= dragThresholdPx) {
+    return feature[edge]
+  }
+  if (current.regionNumber !== start.regionNumber) {
+    // The pointer has left the region: stop at its side the pointer went past
+    const pastRightSide = current.x > start.x
+    return pastRightSide === Boolean(region.reversed)
+      ? region.start
+      : region.end
+  }
+  return Math.min(Math.max(current.edgeBp, region.start), region.end)
+}
+
+/**
+ * What to show while a feature edge is dragged: where the edge would land
+ * (from `getDraggedEdgeLocation()`), 1-based as the exon table shows it, and
+ * why it won't move there if it won't
  */
 export function getEdgeDragReadout(
-  { current, edge, feature, shrinkParent }: EdgeDrag,
+  {
+    edge,
+    feature,
+    shrinkParent,
+  }: Pick<EdgeDrag, 'edge' | 'feature' | 'shrinkParent'>,
+  newLocation: number,
   session?: ApolloSessionModel,
 ) {
   const oldLocation = feature[edge]
-  const newLocation = current.edgeBp
   const oneBased = (location: number) =>
     edge === 'min' ? location + 1 : location
   const problem =

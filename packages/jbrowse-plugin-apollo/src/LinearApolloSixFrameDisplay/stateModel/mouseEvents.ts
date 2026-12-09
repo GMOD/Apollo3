@@ -15,6 +15,7 @@ import {
   type Edge,
   type MousePosition,
   type MousePositionWithFeature,
+  getDraggedEdgeLocation,
   getLocationChangesProblem,
   getMousePosition,
   getPropagatedLocationChanges,
@@ -113,6 +114,15 @@ export function mouseEventsModelIntermediateFactory(
         }
         return { ...mousePosition, feature }
       },
+      /** Where the edge being dragged would land, if one is being dragged */
+      get draggedEdgeLocation() {
+        const { apolloDragging, lgv } = self
+        if (!apolloDragging) {
+          return
+        }
+        const region = lgv.displayedRegions[apolloDragging.start.regionNumber]
+        return getDraggedEdgeLocation(apolloDragging, region)
+      },
     }))
     .actions((self) => ({
       continueDrag(mousePosition: MousePosition, event: CanvasMouseEvent) {
@@ -189,19 +199,20 @@ export function mouseEventsModelFactory(
         if (!self.apolloDragging) {
           throw new Error('endDrag() called with no current drag in progress')
         }
-        const { current, edge, feature, start, shrinkParent } =
-          self.apolloDragging
+        const { draggedEdgeLocation } = self
+        const { edge, feature, start, shrinkParent } = self.apolloDragging
         self.setDragging()
         self.setCursor()
-        const movedEdge =
-          Math.abs(current.x - start.x) > 4 && current.edgeBp !== feature[edge]
-        if (movedEdge) {
+        if (
+          draggedEdgeLocation !== undefined &&
+          draggedEdgeLocation !== feature[edge]
+        ) {
           const { displayedRegions } = self.lgv
           const region = displayedRegions[start.regionNumber]
           const assembly = self.getAssemblyId(region.assemblyName) as string
           const changes = getPropagatedLocationChanges(
             feature,
-            current.edgeBp,
+            draggedEdgeLocation,
             edge,
             shrinkParent,
             self.session,

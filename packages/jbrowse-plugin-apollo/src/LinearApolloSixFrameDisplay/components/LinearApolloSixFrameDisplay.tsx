@@ -42,6 +42,7 @@ export const LinearApolloSixFrameDisplay = observer(
     const { model } = props
     const {
       apolloDragging,
+      draggedEdgeLocation,
       apolloRowHeight,
       contextMenuItems: getContextMenuItems,
       cursor,
@@ -177,9 +178,12 @@ export const LinearApolloSixFrameDisplay = observer(
                 style={{ cursor: cursor ?? 'default' }}
                 data-testid="overlayCanvas"
               />
-              {apolloDragging && mouseCoord ? (
+              {apolloDragging &&
+              draggedEdgeLocation !== undefined &&
+              mouseCoord ? (
                 <EdgeDragReadout
                   drag={apolloDragging}
+                  location={draggedEdgeLocation}
                   mouseCoordinate={mouseCoord}
                   session={session}
                 />

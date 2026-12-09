@@ -15,6 +15,7 @@ import type { CSSProperties } from 'react'
 import {
   type Edge,
   getContextMenuItemsForFeature,
+  getDraggedEdgeLocation,
   getLocationChangesProblem,
   getPropagatedLocationChanges,
   isCDSFeature,
@@ -93,6 +94,15 @@ export function mouseEventsModelIntermediateFactory(
           return []
         }
         return self.getFeaturesAtPosition(assemblyName, refName, row, bp)
+      },
+      /** Where the edge being dragged would land, if one is being dragged */
+      get draggedEdgeLocation() {
+        const { apolloDragging, lgv } = self
+        if (!apolloDragging) {
+          return
+        }
+        const region = lgv.displayedRegions[apolloDragging.start.regionNumber]
+        return getDraggedEdgeLocation(apolloDragging, region)
       },
     }))
     .actions((self) => ({
@@ -188,20 +198,20 @@ export function mouseEventsModelFactory(
           if (!self.apolloDragging) {
             throw new Error('endDrag() called with no current drag in progress')
           }
-          const { current, edge, feature, start, shrinkParent } =
-            self.apolloDragging
+          const { draggedEdgeLocation } = self
+          const { edge, feature, start, shrinkParent } = self.apolloDragging
           self.setDragging()
           self.setCursor()
-          const movedEdge =
-            Math.abs(current.x - start.x) > 4 &&
-            current.edgeBp !== feature[edge]
-          if (movedEdge) {
+          if (
+            draggedEdgeLocation !== undefined &&
+            draggedEdgeLocation !== feature[edge]
+          ) {
             const { displayedRegions } = self.lgv
             const region = displayedRegions[start.regionNumber]
             const assembly = self.getAssemblyId(region.assemblyName) as string
             const changes = getPropagatedLocationChanges(
               feature,
-              current.edgeBp,
+              draggedEdgeLocation,
               edge,
               shrinkParent,
               self.session,
@@ -393,13 +403,10 @@ export function mouseEventsModelFactory(
                   )
                 }
                 if (apolloDragging) {
-                  const {
-                    current,
-                    start,
-                    feature: dragFeature,
-                  } = apolloDragging
-                  const dragMin = Math.min(current.edgeBp, start.edgeBp)
-                  const dragMax = Math.max(current.edgeBp, start.edgeBp)
+                  const { edge, start, feature: dragFeature } = apolloDragging
+                  const location = self.draggedEdgeLocation ?? dragFeature[edge]
+                  const dragMin = Math.min(location, dragFeature[edge])
+                  const dragMax = Math.max(location, dragFeature[edge])
                   if (
                     block.refName === start.refName &&
                     doesIntersect2(block.start, block.end, dragMin, dragMax)

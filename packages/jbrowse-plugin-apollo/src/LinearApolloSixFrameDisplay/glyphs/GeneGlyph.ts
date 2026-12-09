@@ -443,12 +443,13 @@ function drawDragPreview(
   stateModel: LinearApolloSixFrameDisplay,
   overlayCtx: CanvasRenderingContext2D,
 ) {
-  const { apolloDragging, apolloRowHeight, lgv, theme } = stateModel
+  const { apolloDragging, apolloRowHeight, draggedEdgeLocation, lgv, theme } =
+    stateModel
   const { offsetPx } = lgv
-  if (!apolloDragging) {
+  if (!apolloDragging || draggedEdgeLocation === undefined) {
     return
   }
-  const { current, edge, feature, start } = apolloDragging
+  const { edge, feature, start } = apolloDragging
 
   const row = Math.floor(start.y / apolloRowHeight)
   const rowCount = 1
@@ -459,7 +460,7 @@ function drawDragPreview(
   })
   const currentPxInfo = lgv.bpToPx({
     refName: start.refName,
-    coord: current.edgeBp,
+    coord: draggedEdgeLocation,
     regionNumber: start.regionNumber,
   })
   if (!(featureEdgePxInfo && currentPxInfo)) {
