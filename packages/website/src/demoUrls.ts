@@ -229,10 +229,11 @@ const alternativeFirstExonApolloFeatures =
   'H4sIAAAAAAAC_8WYTW8bNxCG_4qxZwfgcDj8cE5B2ia9-FDnZgQGP4bOAtLKlZQigeH_3pFsQCtYdNdyoegk7r7afTiceTnUffd5MV-creJdz8Oqu7i-72760l10RgNj0oZMVD5gzlo7o2ruzrsl1yv-WzQgg_XPO5avtzywjOb90F0QBrDkUIbxx3ZoyIZw3q3WyzjIw9_BeZe_9bOyZJHfdypWY2uK1iNaThByCAwlb-490jQVh2nmf11-eImGnG7TsNIYfWJffcHogs7VVEy8o2kqDtPwj8XQpgEHYPdp4nq97NP3Na8277yt9Wa1-L7M8qzr7lv8Jw6x-_rwILpsLMcMiaAqAlOSZURHO9KmYhKpxqBGpDI07jhS41iXkovBqGsGC6gKhKh2pE3FNFKPDkak3hh1HKmkF_icvCZLnkMIxREXdDvSpmISKSqFfkeKCgwdR8pAVvmSAhQK2dciAbQEMMrTlmIaaQjejKpGqXDk6msjJZKNkVw03lRXisnGKb0jbSomkUpBk3mxvqeSEiLVrIzWhYl8zUX5bO0opk3FYdKPv13tlb7zYS-k_ijQh2nC8-31Ic63V__844umd1qZzY3ULx4Jr7u75WLN_XCTF6Ufbjc3NzyrvOzv1ts5X3e_X159UZuPVBk6_xSraqNH0Mo5IjEYDN4mNmYUq5ZikmvrTfZO3kOcwxJSzpECaS2-ZRUqT2lH01RMc5h9Gg3OvqIaZG_leZrdjHMtG181RaRSFHiJjTc6mVB3xE3FCdz7EHEqKjKwM4jVQEbgGGMtI-Km4gQufog4kPgKirmkgJRtMRZyiTDK0abiBG5-iNhThIBMsh3KrhKkfigH8YkdcVNxAlc_RFxQklRaxGKkIfOFIJqkkUee2VQc5-7PfOC1xEA5SZeBucaiXEheXEDJ4u-Im4opLq-lw1NHu_xz4IfX_eCw68MbXB-CnAbMU0Whcz4iy2Jmq3JSQJ6ojla7qZjm-kio91Yb1AuuX1M1wUatUnauoPZR2pw86taaiokeukfzhg5YSrRutsLoZANSQlVCybngyO1bihN3wKkmtNZZpUmKVapWshm0KyOXbylO3AF7CVmKgbwDn4IrLAeHmMto9ZuKE3fAiWuUtzubxP5qDCj2p834pNZUHOmRcOz5x0N0PkM2xJs0CnIoSyqNzz8txSRvRO_1r-6A8a0dsHva-TRRwGxYs3RmBRzVIAfC0bmmqZjmhUGcaxwsUC94YbCSr1CN8ax8heCMLJJ0uiNnbimmOcw-zRvqFoAZVbROp8gqIWeOoPzoH5am4ri6fRa3ydVQIcvElSq1uEIJU6oxjf-ZaiqmVINYIfhfXQ36rdVg_58m5T8xCj9C9LLYIugH4aqzeMuzWVyebSHvFsv1maaz66vtmy8-f7r8eHb1c54Ws_cfct6OL7TsVuHrloEH3k3p03ZKyoN3ajOlrw__Ajeg3FAeFQAA'
 
 const gap43FirstExonReads = {
-  height: 90,
+  height: 132,
   forceLoad: true,
-  coverage: { height: 30, encoding: { y: { scale: { type: 'log' } } } },
-  junctions: { placement: 'overlay', labels: { show: true } },
+  coverage: { height: 52, encoding: { y: { scale: { type: 'log' } } } },
+  junctions: { placement: 'auto', height: 50, labels: { show: true } },
+  filter: [{ field: 'junction.reads', gte: 5 }],
   pileup: { show: true, mark: { height: 2 }, mismatches: { show: false } },
 }
 
@@ -245,7 +246,7 @@ const gap43FirstExonSessionSpec = {
       tracks: [
         {
           trackId: 'apollo_track_Homo sapiens',
-          displaySnapshot: { heightPreConfig: 90 },
+          displaySnapshot: { heightPreConfig: 84 },
         },
         {
           trackId: 'pacBioSII-Cshl-CapTrap_HpreCap_0+_Brain03Rep1',
@@ -258,13 +259,13 @@ const gap43FirstExonSessionSpec = {
         {
           trackId: 'ctssTotalCounts.fwd',
           displaySnapshot: {
-            height: 50,
+            height: 40,
             encoding: { y: { scale: { type: 'log' } } },
           },
         },
         {
           trackId: 'Homo_sapiens.GRCh38.115.genes.sorted.gff3',
-          displaySnapshot: { height: 60 },
+          displaySnapshot: { height: 48 },
         },
       ],
     },
