@@ -231,9 +231,9 @@ const alternativeFirstExonApolloFeatures =
 const gap43FirstExonReads = {
   height: 132,
   forceLoad: true,
-  coverage: { height: 52, encoding: { y: { scale: { type: 'log' } } } },
-  junctions: { placement: 'auto', height: 50, labels: { show: true } },
-  filter: [{ field: 'junction.reads', gte: 5 }],
+  coverage: { height: 40, encoding: { y: { scale: { type: 'log' } } } },
+  junctions: { placement: 'below', height: 64, labels: { show: true } },
+  filter: [{ field: 'junction.reads', gte: 20 }],
   pileup: { show: true, mark: { height: 2 }, mismatches: { show: false } },
 }
 

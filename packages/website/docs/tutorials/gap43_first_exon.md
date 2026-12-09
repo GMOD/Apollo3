@@ -24,6 +24,11 @@ Edits stay in your browser. **Apollo → Undo** reverts the last one.
 The red box marks long reads and CAGE tags (transcription start sites) far
 upstream of the annotated first exon, at the right.
 
+In each RNA-seq track, grey peaks show where reads align. Each arc below them is
+a splice from one exon to another, labeled with the number of reads that make
+it. Arcs with fewer than 20 reads are hidden. Here, the arcs from the boxed
+reads run off to the right, where they join exon 2.
+
 ![The starting view, with both first exons of GAP43. A red box runs down the PacBio, ONT and CAGE forward tracks around a group of read starts and a CAGE cluster at the left; the annotated first exon and its larger CAGE cluster are at the right edge.](gap43_first_exon_evidence.png)
 
 ## 2. Duplicate GAP43-201
