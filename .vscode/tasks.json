@@ -1,6 +1,6 @@
 {
   // Run with "Tasks: Run Task". The "Start: ..." tasks bring up a whole stack.
-  // The collaboration server also needs MongoDB running (see CONTRIBUTING.md).
+  // The collaboration server also needs MongoDB running (see DEVELOPMENT.md).
   "version": "2.0.0",
   "tasks": [
     // Setup

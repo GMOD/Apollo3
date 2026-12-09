@@ -12,4 +12,4 @@ instead.
 
 This package is part of the [Apollo monorepo](https://github.com/GMOD/Apollo3).
 During development, `yarn workspace @apollo-annotation/shared start` rebuilds it
-on every change. See [CONTRIBUTING.md](../../CONTRIBUTING.md).
+on every change. See [DEVELOPMENT.md](../../DEVELOPMENT.md).

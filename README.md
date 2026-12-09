@@ -95,8 +95,9 @@ on npm under the `@apollo-annotation` scope.
 | [apollo-schemas](./packages/apollo-schemas/)                           | [schemas](https://www.npmjs.com/package/@apollo-annotation/schemas)                             | Internal MongoDB schemas for the server                                          |
 | [website](./packages/website/)                                         | Not published                                                                                   | Source for https://apollo.jbrowse.org                                            |
 
-See [the contribution guide](./CONTRIBUTING.md) for instructions to developers,
-and the [developer guide](https://apollo.jbrowse.org/docs/developer-guide) for
-writing Apollo plugins.
+See [DEVELOPMENT.md](./DEVELOPMENT.md) to set up a local development
+environment, and the
+[developer guide](https://apollo.jbrowse.org/docs/developer-guide) for writing
+Apollo plugins.
 
 Apollo is licensed under the [Apache License 2.0](./LICENSE).

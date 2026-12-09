@@ -20,7 +20,7 @@ documents the API.
 
 ## Development
 
-See [CONTRIBUTING.md](../../CONTRIBUTING.md) for how to run the server locally,
+See [DEVELOPMENT.md](../../DEVELOPMENT.md) for how to run the server locally,
 and how to override settings from `.development.env` in a
 `.development.local.env` file.
 

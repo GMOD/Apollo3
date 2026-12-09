@@ -1,4 +1,4 @@
-# Local development
+# Development
 
 Apollo has three parts that run during development:
 
