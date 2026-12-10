@@ -4,43 +4,26 @@
  */
 
 /* eslint-disable @typescript-eslint/no-require-imports */
-const fs = require('node:fs')
-const path = require('node:path')
-
 const spawn = require('cross-spawn')
 /* eslint-enable @typescript-eslint/no-require-imports */
 
-const cliDocsDir = path.join(
-  __dirname,
-  '..',
-  'packages/website/docs/03-multi-user/03-guides/04-cli',
-)
-
 /**
- * `oclif readme --multi` writes one page per topic, with a `# <topic>` title, a
- * list of links to each command, and a `## <command>` section per command. When
- * a topic has a single command with the same name (e.g. `apollo login`), the
- * title and section heading are identical, so Docusaurus gives the section the
- * ID `apollo-login-1` and the list's `#apollo-login` link is broken. In that
- * case the list only links to the section right below it, so remove it.
+ * Run a command. If it fails, report it and set the exit code so the commit
+ * is aborted without a stack trace.
+ * @param {string} command
+ * @param {string[]} args
+ * @returns {boolean} whether the command succeeded
  */
-function removeRedundantCommandLists() {
-  for (const fileName of fs.readdirSync(cliDocsDir)) {
-    if (!fileName.endsWith('.md')) {
-      continue
-    }
-    const filePath = path.join(cliDocsDir, fileName)
-    const contents = fs.readFileSync(filePath, 'utf8')
-    const title = /^# (.+)$/m.exec(contents)?.[1]
-    if (!title) {
-      continue
-    }
-    const listItems = contents.match(/^- \[.*\]\(#.*\)$/gm) ?? []
-    if (listItems.length !== 1 || !listItems[0].startsWith(`- [${title}](#`)) {
-      continue
-    }
-    fs.writeFileSync(filePath, contents.replace(`${listItems[0]}\n\n`, ''))
+function run(command, args) {
+  const { error, status } = spawn.sync(command, args, { stdio: 'inherit' })
+  if (error || status !== 0) {
+    console.error(
+      `pre-commit: \`${[command, ...args].join(' ')}\` failed${error ? `: ${error.message}` : ''}`,
+    )
+    process.exitCode = status === null || status === 0 ? 1 : status
+    return false
   }
+  return true
 }
 
 function main() {
@@ -60,37 +43,20 @@ function main() {
         fileName.includes('apollo-cli') && !fileName.includes('test'),
     )
   ) {
-    spawn.sync('yarn', ['workspace', '@apollo-annotation/cli', 'build'], {
-      stdio: 'inherit',
-    })
-    spawn.sync(
-      'yarn',
-      [
-        'workspace',
-        '@apollo-annotation/cli',
-        'oclif',
-        'readme',
-        '--multi',
-        '--dir',
-        '../website/docs/03-multi-user/03-guides/04-cli/',
-      ],
-      { stdio: 'inherit' },
-    )
-    removeRedundantCommandLists()
-    spawn.sync(
-      'yarn',
-      ['workspace', '@apollo-annotation/cli', 'oclif', 'readme'],
-      { stdio: 'inherit' },
-    )
-    spawn.sync(
-      'git',
-      [
-        'add',
-        'packages/apollo-cli/README.md',
-        'packages/website/docs/03-multi-user/03-guides/04-cli/*.md',
-      ],
-      { stdio: 'inherit' },
-    )
+    // Stop at the first failure so docs aren't generated from a stale build
+    // and nothing half-generated gets staged
+    const ok =
+      run('yarn', ['workspace', '@apollo-annotation/cli', 'build']) &&
+      run('yarn', ['workspace', '@apollo-annotation/cli', 'docs:website']) &&
+      run('yarn', ['workspace', '@apollo-annotation/cli', 'oclif', 'readme'])
+    if (!ok) {
+      return
+    }
+    run('git', [
+      'add',
+      'packages/apollo-cli/README.md',
+      'packages/website/docs/03-multi-user/03-guides/04-cli/*.md',
+    ])
   }
 }
 

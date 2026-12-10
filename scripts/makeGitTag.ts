@@ -55,6 +55,8 @@ const usage = `Prepare and push source code for new tag release. See code for de
 
 * Regenerate the collaboration server's OpenAPI spec and 'git add' it
 
+* Regenerate the CLI README and website docs so their links point to <tag>
+
 * Update the version in the docker-compose docs and the version and release
   date in CITATION.cff, and 'git add' them
 
@@ -143,6 +145,16 @@ exec('yarn', [
   'openapi',
 ])
 exec('git', ['add', 'packages/apollo-collaboration-server/openapi.json'])
+// Yarn 4 doesn't run the `version` lifecycle script, so regenerate the CLI
+// docs here. oclif reads the new version for its "See code" links.
+exec('yarn', ['workspace', '@apollo-annotation/cli', 'build'])
+exec('yarn', ['workspace', '@apollo-annotation/cli', 'docs:website'])
+exec('yarn', ['workspace', '@apollo-annotation/cli', 'oclif', 'readme'])
+exec('git', [
+  'add',
+  'packages/apollo-cli/README.md',
+  'packages/website/docs/03-multi-user/03-guides/04-cli/*.md',
+])
 exec('sed', [
   '--in-place',
   '--regexp-extended',
