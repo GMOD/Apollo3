@@ -29,7 +29,7 @@ import {
   resolveIdentifier,
   types,
 } from '@jbrowse/mobx-state-tree'
-import { autorun } from 'mobx'
+import { autorun, when } from 'mobx'
 
 import {
   type ApolloInternetAccount,
@@ -214,7 +214,6 @@ export function clientDataStoreFactory() {
                 const update = (message: string, progress: number): void => {
                   if (progress === 0) {
                     jobStatusWidget.addJob(job)
-                    showJobStatusWidget()
                     return
                   }
                   if (progress === 100) {
@@ -232,6 +231,20 @@ export function clientDataStoreFactory() {
                   textIndexing: { indexFields },
                   update,
                 })
+                const ontology = ontologyManager.findOntology(name)
+                when(
+                  () => ontology?.dataStore !== undefined,
+                  () => {
+                    void ontology?.dataStore?.db.catch((error: unknown) => {
+                      jobStatusWidget.addJob({
+                        name: job.name,
+                        statusMessage: `Could not load ontology "${name}": ${String(error)}`,
+                        state: 'aborted',
+                      })
+                      showJobStatusWidget()
+                    })
+                  },
+                )
               }
             }
             // TODO: add in any configured ontology prefixes that we don't already

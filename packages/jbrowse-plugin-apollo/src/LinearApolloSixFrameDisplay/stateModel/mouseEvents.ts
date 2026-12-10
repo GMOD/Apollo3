@@ -24,7 +24,7 @@ import {
 } from '../../util'
 import { extendFeatureContextMenuItems } from '../../util/extendFeatureContextMenuItems'
 import { getRowContents } from '../rows'
-import type { CanvasMouseEvent } from '../types'
+import type { CanvasMouseEvent, CanvasPointerEvent } from '../types'
 
 import { renderingModelFactory } from './rendering'
 
@@ -273,11 +273,14 @@ export function mouseEventsModelFactory(
       }
     })
     .actions((self) => ({
-      onMouseDown(event: CanvasMouseEvent) {
+      onMouseDown(event: CanvasPointerEvent) {
         const mousePosition = self.getMousePosition(event)
         if (isMousePositionWithFeature(mousePosition)) {
           const glyph = self.getGlyph(mousePosition.feature)
           glyph.onMouseDown(self, mousePosition, event)
+          if (self.apolloDragging) {
+            event.currentTarget.setPointerCapture(event.pointerId)
+          }
         }
       },
       onMouseMove(event: CanvasMouseEvent) {
