@@ -6,6 +6,7 @@ declare namespace Cypress {
     addOntologies(): Chainable<void>
     preloadSequenceOntology(): Chainable<void>
     loginAsGuest(): Chainable<void>
+    waitForApolloConfig(): Chainable<void>
     openLocalApollo(): Chainable<void>
     deleteAssemblies(): Chainable<void>
     selectFromTrackMenu(menuItemNameOrPath: string | string[]): Chainable<void>
@@ -41,5 +42,7 @@ declare namespace Cypress {
     ): Chainable<void>
     closeSearchBox(): Chainable<void>
     refreshTableEditor(): Chainable<void>
+    /** Log in as a separate guest session and yield its token */
+    loginAsOtherGuest(): Chainable<string>
   }
 }
