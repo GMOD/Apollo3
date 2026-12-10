@@ -57,6 +57,24 @@ function forwardMouseEvent(
   target.dispatchEvent(new MouseEvent(nativeEvent.type, nativeEvent))
 }
 
+/**
+ * Re-dispatch a press on the icon to the overlay canvas, which starts drags on
+ * pointerdown. The original press is stopped so only the copy reaches the
+ * view: if the canvas starts a drag it stops the copy, and otherwise the copy
+ * bubbles on to the view, which pans as it would for a press on the canvas.
+ */
+function forwardPointerDown(
+  event: React.PointerEvent,
+  target: HTMLCanvasElement | null | undefined,
+) {
+  if (!target) {
+    return
+  }
+  event.stopPropagation()
+  const { nativeEvent } = event
+  target.dispatchEvent(new PointerEvent(nativeEvent.type, nativeEvent))
+}
+
 export function CheckResultIcon({
   top,
   left,
@@ -76,8 +94,7 @@ export function CheckResultIcon({
   cursor?: CSSProperties['cursor']
 }) {
   return (
-    // The mouse handlers only pass events through to the (mouse-only) canvas
-    // eslint-disable-next-line jsx-a11y-x/no-static-element-interactions
+    // The pointer and mouse handlers only pass events through to the canvas
     <div
       style={{
         position: 'absolute',
@@ -92,8 +109,8 @@ export function CheckResultIcon({
       onMouseMove={(event) => {
         forwardMouseEvent(event, forwardEventsTo)
       }}
-      onMouseDown={(event) => {
-        forwardMouseEvent(event, forwardEventsTo)
+      onPointerDown={(event) => {
+        forwardPointerDown(event, forwardEventsTo)
       }}
       // eslint-disable-next-line jsx-a11y-x/mouse-events-have-key-events
       onMouseOut={(event) => {
