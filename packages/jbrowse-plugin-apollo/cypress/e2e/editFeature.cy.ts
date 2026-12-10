@@ -247,7 +247,10 @@ describe('Different ways of editing features', () => {
       const endX = endPx.offsetPx - view.offsetPx
       const y = row * display.apolloRowHeight + display.apolloRowHeight / 2
       cy.intercept('POST', '**/changes').as('dragChange')
-      cy.get('[data-testid="overlayCanvas"]').trigger('mousedown', x, y, {
+      cy.get('[data-testid="overlayCanvas"]').trigger('pointerdown', x, y, {
+        eventConstructor: 'PointerEvent',
+        pointerId: 1,
+        isPrimary: true,
         force: true,
         button: 0,
         buttons: 1,
