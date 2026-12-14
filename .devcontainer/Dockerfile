@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/devcontainers/javascript-node:26-bookworm@sha256:b47c85979be280319feb03fa4089cc8b168a13d50fc28d2f8333c15077a4989c
+FROM mcr.microsoft.com/devcontainers/javascript-node:26-bookworm@sha256:001e44cb39fceaafcd8ee3cca2e0005399a78694b26e7682acf9dece827ea7e6
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
