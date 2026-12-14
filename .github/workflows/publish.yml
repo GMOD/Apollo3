@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       # No dependency cache, so the release is built from a clean install
       - name: Use Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
@@ -61,7 +61,7 @@ jobs:
       # This job doesn't check out the repo, so it can't read .nvmrc. Keep this
       # in sync with the major version there.
       - name: Use Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: 26
           registry-url: https://registry.npmjs.org
@@ -129,7 +129,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Use Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
