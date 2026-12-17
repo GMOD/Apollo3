@@ -80,6 +80,7 @@ describe('Delete feature', () => {
     // eslint-disable-next-line cypress/no-unnecessary-waiting
     cy.wait(2000)
     cy.reload()
+    cy.waitForApolloConfig()
     cy.contains('Launch view', { timeout: 10_000 }).click()
     cy.contains('Select assembly to view', { timeout: 10_000 })
 

@@ -1,10 +1,21 @@
 import type { BaseInternetAccountModel } from '@jbrowse/core/pluggableElementTypes'
-import type { AppRootModel } from '@jbrowse/core/util'
+import type {
+  AppRootModel,
+  JBrowseConfigModel,
+  RootConfigModel,
+} from '@jbrowse/core/util'
 
 import type { ApolloInternetAccountModel } from './ApolloInternetAccount/model'
+import type { ApolloPluginConfigModel } from './config'
 import type { ApolloSessionModel } from './session'
 
-export interface ApolloRootModel extends Omit<AppRootModel, 'session'> {
+export interface ApolloJBrowseConfigModel extends JBrowseConfigModel {
+  configuration: RootConfigModel & { ApolloPlugin: ApolloPluginConfigModel }
+}
+
+export interface ApolloRootModel
+  extends Omit<AppRootModel, 'session' | 'jbrowse'> {
+  jbrowse: ApolloJBrowseConfigModel
   session: ApolloSessionModel
   internetAccounts: (BaseInternetAccountModel | ApolloInternetAccountModel)[]
 }

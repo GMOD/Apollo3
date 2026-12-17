@@ -310,7 +310,7 @@ function HighlightedText(props: { str: string; search: string }) {
           component="span"
           sx={{ fontWeight: part.highlight ? 'bold' : 'regular' }}
           variant="body2"
-          color="text.secondary"
+          color="textSecondary"
         >
           {part.text}
         </Typography>
@@ -330,7 +330,7 @@ function Option(props: {
     .map((match) => {
       return (
         <React.Fragment key={`option-${match.term.id}-${match.str}`}>
-          <Typography component="dt" variant="body2" color="text.secondary">
+          <Typography component="dt" variant="body2" color="textSecondary">
             {match.field.displayName}
           </Typography>
           <dd>
