@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 856" role="img" stroke="none">
+  <title>Apollo</title>
+  <g fill="#000000">
+    <!-- Right leg -->
+    <path d="M806,757 L634,757 565.35,637.48 C615.89,596.06 643.95,527.31 636.73,462.36 Z"/>
+    <!-- Left leg, with the first two stripes and half of the third cut out -->
+    <path fill-rule="evenodd" d="M50,757 L222,757 279.45,657 267.45,657 352.47,509 364.47,509 421.08,410.45 335.08,260.75 Z M171.45,657 L256.47,509 280.47,509 195.45,657 Z M219.45,657 L304.47,509 328.47,509 243.45,657 Z"/>
+    <!-- Crossbar, between the stripes -->
+    <polygon points="291.45,657 315.45,657 400.47,509 376.47,509"/>
+    <polygon points="339.45,657 363.45,657 448.47,509 424.47,509"/>
+    <!-- Ribbon and peak -->
+    <path d="M428,99 L608.38,413 C661.23,505 588,657 480,657 L387.45,657 472.47,509 C488.47,509 482.34,493 477.17,484 L342,248.7 Z"/>
+  </g>
+</svg>

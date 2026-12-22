@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768" role="img" stroke="none">
+  <title>Apollo</title>
+  <!-- Simplified for small sizes: no stripes, tight margins, and horizontal edges
+       on a 48-unit grid so they are crisp at 16, 32 and 48 pixels -->
+  <!-- Right leg (top is hidden under the ribbon) -->
+  <polygon fill="#ACD3D1" points="762,720 590,720 488.32,543 566.68,380"/>
+  <!-- Ribbon (ends are hidden under the peak and left leg) -->
+  <path fill="#85C1BD" d="M470,211.7 L384,211.7 384,361.41 437.77,455 C442.94,464 449.07,480 433.07,480 L295.87,480 213.15,624 438.3,624 C546.3,624 619.53,472 566.68,380 Z"/>
+  <!-- Left leg (top is hidden under the peak) -->
+  <polygon fill="#1AA39B" points="6,720 178,720 384,361.41 384,211.7 298,211.7"/>
+  <!-- Peak, where the ribbon folds over the left leg -->
+  <polygon fill="#58B1AC" points="384,62 470,211.7 384,361.41 298,211.7"/>
+</svg>
