@@ -550,7 +550,7 @@ export function extendSession(
       }
     })
   return types.snapshotProcessor(sm, {
-    postProcessor(snap: SnapshotOut<typeof sm>, node) {
+    postProcessor(snap: SnapshotOut<typeof sm>) {
       snap.apolloSelectedFeature = undefined
       // A change can't still be in progress in a restored session, and saving
       // this as true would block all edits in it
@@ -559,17 +559,6 @@ export function extendSession(
       snap.apolloDataStore = {
         typeName: 'Client',
         checkResults: {},
-      }
-      if (!node) {
-        return snap
-      }
-      const { apolloDataStore } = node
-      const { checkResults } = apolloDataStore
-      for (const [, cr] of checkResults) {
-        const [feature] = cr.ids
-        if (!feature) {
-          continue
-        }
       }
       return snap
     },
