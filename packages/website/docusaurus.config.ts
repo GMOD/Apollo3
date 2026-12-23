@@ -143,7 +143,7 @@ const config: Config = {
       title: 'Apollo',
       logo: {
         alt: 'Apollo',
-        src: 'img/logo.png',
+        src: 'img/apollo-logo.svg',
       },
       items: [
         {
