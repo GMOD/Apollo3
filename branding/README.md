@@ -75,5 +75,9 @@ SVG, regenerate them from the root of the repo:
 yarn export-branding
 ```
 
+This also updates the website's icons in
+[packages/website/static](../packages/website/static): `favicon.ico`, `icon.svg`
+and `apple-touch-icon.png`.
+
 To add a logo or a PNG size, update `exportSizes` in
 [scripts/exportBranding.ts](../scripts/exportBranding.ts).
