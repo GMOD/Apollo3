@@ -15,6 +15,9 @@
 **/coverage
 **/.nyc_output
 
+# Logo files, only used as a source to copy from
+branding
+
 # Large local folders not needed to build the images. Keep
 # `packages/website/package.json`, since `yarn install` needs every workspace.
 packages/website/.yarn

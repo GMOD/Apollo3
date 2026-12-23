@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 856" role="img" stroke="none">
+  <title>Apollo</title>
+  <!-- Right leg (top is hidden under the ribbon) -->
+  <polygon fill="#E6E6E6" points="806,757 634,757 530.02,576 608.38,413"/>
+  <!-- Ribbon (ends are hidden under the peak and left leg) -->
+  <path fill="#D4D4D4" d="M514,248.7 L428,248.7 428,398.41 477.17,484 C482.34,493 488.47,509 472.47,509 L344.47,509 259.45,657 480,657 C588,657 661.23,505 608.38,413 Z"/>
+  <!-- Left leg (top is hidden under the peak) -->
+  <polygon fill="#B3B3B3" points="50,757 222,757 428,398.41 428,248.7 342,248.7"/>
+  <!-- Peak, where the ribbon folds over the left leg -->
+  <polygon fill="#C4C4C4" points="428,99 514,248.7 428,398.41 342,248.7"/>
+  <!-- Stripes -->
+  <g fill="#FFFFFF">
+    <polygon points="171.45,657 195.45,657 280.47,509 256.47,509"/>
+    <polygon points="219.45,657 243.45,657 328.47,509 304.47,509"/>
+    <polygon points="267.45,657 291.45,657 376.47,509 352.47,509"/>
+    <polygon points="315.45,657 339.45,657 424.47,509 400.47,509"/>
+    <polygon points="363.45,657 387.45,657 472.47,509 448.47,509"/>
+  </g>
+</svg>

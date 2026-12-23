@@ -49,8 +49,9 @@
 :global(#apollo-newsletter#apollo-newsletter)
   :global(.ml-form-embedContainer)
   button {
-  border-color: var(--ifm-color-primary) !important;
-  background-color: var(--ifm-color-primary) !important;
+  /* Fixed colors, since the dark mode primary is too light for white text */
+  border-color: #196e69 !important;
+  background-color: #196e69 !important;
   color: #fff !important;
   font-family: var(--ifm-font-family-base) !important;
 }
@@ -58,6 +59,6 @@
 :global(#apollo-newsletter#apollo-newsletter)
   :global(.ml-form-embedContainer)
   button:hover {
-  border-color: var(--ifm-color-primary-dark) !important;
-  background-color: var(--ifm-color-primary-dark) !important;
+  border-color: #145a56 !important;
+  background-color: #145a56 !important;
 }

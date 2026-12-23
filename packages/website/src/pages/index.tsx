@@ -7,6 +7,7 @@ import GetStarted from '@site/src/components/GetStarted'
 import HomepageFeatures from '@site/src/components/HomepageFeatures'
 import NewsletterForm from '@site/src/components/NewsletterForm'
 import { mainDemoUrl } from '@site/src/demoUrls'
+import ApolloLogo from '@site/static/img/apollo-logo-horizontal-light.svg'
 import Heading from '@theme/Heading'
 import Layout from '@theme/Layout'
 import { clsx } from 'clsx'
@@ -21,7 +22,11 @@ function HomepageHeader() {
     <header className={clsx('hero hero--primary', styles.heroBanner)}>
       <div className="container">
         <Heading as="h1" className="hero__title">
-          {siteConfig.title}
+          <ApolloLogo
+            className={styles.heroLogo}
+            role="img"
+            aria-label={siteConfig.title}
+          />
         </Heading>
         <p className="hero__subtitle">{siteConfig.tagline}</p>
         <p className={styles.heroDescription}>

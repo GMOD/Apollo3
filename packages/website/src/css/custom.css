@@ -50,7 +50,7 @@
 
 .api-method.get > .menu__link::before {
   content: 'get';
-  background-color: var(--ifm-color-primary-darker);
+  background-color: #196e69;
 }
 
 .api-method.post > .menu__link::before {

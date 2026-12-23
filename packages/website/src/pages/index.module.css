@@ -8,12 +8,23 @@
   text-align: center;
   position: relative;
   overflow: hidden;
+  /* Same in light and dark mode, so the light logo is always legible */
+  background-color: #0c4f4b;
+  color: #fff;
 }
 
 @media screen and (max-width: 996px) {
   .heroBanner {
     padding: 2rem;
   }
+}
+
+.heroLogo {
+  display: block;
+  width: 26rem;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
 }
 
 .buttons {
@@ -52,4 +63,6 @@
   --ifm-button-border-color: #fff;
   /* Infima colors outline secondary buttons' text with this variable */
   --ifm-font-color-base: #fff;
+  /* Text color on hover, when the button is filled with white */
+  --ifm-font-color-base-inverse: #0c4f4b;
 }

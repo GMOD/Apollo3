@@ -6,6 +6,7 @@ import { observer } from 'mobx-react'
 import { makeStyles } from 'tss-react/mui'
 
 import { version } from '../../package.json'
+import { ApolloLogo } from '../menus/Icons'
 
 const websiteUrl = 'https://apollo.jbrowse.org'
 const githubUrl = 'https://github.com/GMOD/Apollo3'
@@ -166,6 +167,7 @@ export const ApolloHelpWidget = observer(function ApolloHelpWidget({
   }
   return (
     <div className={classes.root}>
+      <ApolloLogo sx={{ display: 'block', margin: '0 auto', fontSize: 96 }} />
       <Typography variant="h4" align="center">
         Apollo
       </Typography>
