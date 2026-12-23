@@ -1,6 +1,7 @@
 import fsPromises from 'node:fs/promises'
 import path from 'node:path'
 
+import { apolloTheme } from '@apollo-annotation/shared'
 import { Args, Flags } from '@oclif/core'
 import { nanoid } from 'nanoid'
 import open from 'open'
@@ -111,43 +112,7 @@ export default class Desktop extends BaseCommand<typeof Desktop> {
       assemblies: [] as unknown[],
       tracks: [] as unknown[],
       configuration: {
-        theme: {
-          palette: {
-            primary: {
-              main: '#0c4f4b',
-            },
-            secondary: {
-              main: '#1AA39B',
-            },
-            tertiary: {
-              main: '#4f0c10',
-            },
-            quaternary: {
-              main: '#571AA3',
-            },
-            framesCDS: [
-              null,
-              {
-                main: 'rgb(204,121,167)',
-              },
-              {
-                main: 'rgb(230,159,0)',
-              },
-              {
-                main: 'rgb(240,228,66)',
-              },
-              {
-                main: 'rgb(86,180,233)',
-              },
-              {
-                main: 'rgb(0,114,178)',
-              },
-              {
-                main: 'rgb(0,158,115)',
-              },
-            ],
-          },
-        },
+        theme: apolloTheme,
         ApolloPlugin: {
           ontologies: [
             {

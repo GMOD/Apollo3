@@ -35,7 +35,7 @@ supported. All files have a transparent background.
 The small icon leaves out the stripes, which blur together at small sizes, and
 has tighter margins.
 
-## Colors
+## Logo colors
 
 | Part      | Teal      | Light     |
 | --------- | --------- | --------- |
@@ -45,6 +45,26 @@ has tighter margins.
 | Peak      | `#58B1AC` | `#C4C4C4` |
 | Stripes   | `#D3E7E6` | `#FFFFFF` |
 | Lettering | `#1AA39B` | `#E6E6E6` |
+
+## Interface colors
+
+These share the logo's teal hue, except for the two accents.
+
+| Color     | Use it for                                                   |
+| --------- | ------------------------------------------------------------ |
+| `#0C4F4B` | App primary color, website homepage banner                   |
+| `#1D817B` | App secondary color, website links and accents in light mode |
+| `#25A7A0` | Website links and accents in dark mode                       |
+| `#4F0C10` | Red accent (app tertiary color)                              |
+| `#571AA3` | Purple accent (app quaternary color)                         |
+
+Don't use the logo teal, `#1AA39B`, for small text on white or as a background
+for small white text. Its contrast with white is only 3.1:1, below the 4.5:1
+that WCAG AA asks for. Use `#1D817B` instead. `#25A7A0` is only for dark
+backgrounds, and also doesn't work behind white text.
+
+The app theme is defined in [theme.ts](../packages/apollo-shared/src/theme.ts),
+and the website colors in [custom.css](../packages/website/src/css/custom.css).
 
 ## Updating the files
 
