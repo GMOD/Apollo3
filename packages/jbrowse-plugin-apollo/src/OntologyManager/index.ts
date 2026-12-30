@@ -1,5 +1,4 @@
 import {
-  type AnyConfigurationModel,
   ConfigurationSchema,
   readConfObject,
 } from '@jbrowse/core/configuration'
@@ -19,7 +18,6 @@ import {
 } from '@jbrowse/mobx-state-tree'
 import { autorun } from 'mobx'
 
-import type ApolloPluginConfigurationSchema from '../config'
 import type { ApolloRootModel } from '../types'
 
 import OntologyStore, { type OntologyStoreOptions } from './OntologyStore'
@@ -163,15 +161,12 @@ export const OntologyManagerType = types
   })
   .views((self) => ({
     get featureTypeOntologyName(): string {
-      const jbConfig = getRoot<ApolloRootModel>(self).jbrowse
-        .configuration as AnyConfigurationModel
-      const pluginConfiguration = jbConfig.ApolloPlugin as Instance<
-        typeof ApolloPluginConfigurationSchema
-      >
+      const jbConfig = getRoot<ApolloRootModel>(self).jbrowse.configuration
+      const pluginConfiguration = jbConfig.ApolloPlugin
       const featureTypeOntologyName = readConfObject(
         pluginConfiguration,
         'featureTypeOntologyName',
-      ) as string
+      )
       return featureTypeOntologyName
     },
   }))

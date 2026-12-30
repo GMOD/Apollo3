@@ -22,7 +22,7 @@ export const TabularEditorPane = observer(function TabularEditorPane({
     // TODO: a11y
     // eslint-disable-next-line jsx-a11y-x/click-events-have-key-events, jsx-a11y-x/no-static-element-interactions
     <div
-      onMouseDown={stopPropagation}
+      onPointerDown={stopPropagation}
       onClick={stopPropagation}
       style={{ width: '100%', height: '100%', position: 'relative' }}
     >

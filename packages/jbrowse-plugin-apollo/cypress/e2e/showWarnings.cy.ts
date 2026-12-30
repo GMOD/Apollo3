@@ -121,6 +121,7 @@ describe('Warning signs', () => {
       false,
     )
     cy.visit('/?config=http://localhost:3999/jbrowse/config.json')
+    cy.waitForApolloConfig()
     cy.contains('button', 'Launch view', { timeout: 10_000 }).click()
     cy.selectAssemblyToView('stopcodon.gff3', 'gene02')
     cy.get('[data-testid^="ErrorIcon-"]', { timeout: 5000 })

@@ -39,6 +39,12 @@ export function addTopLevelMenus(rootModel: AbstractMenuManager) {
   )
 
   rootModel.appendToMenu('Apollo', {
+    label: 'Jobs',
+    onClick: (session: ApolloSessionModel) => {
+      session.showJobStatusWidget()
+    },
+  })
+  rootModel.appendToMenu('Apollo', {
     label: 'Lock/Unlock session',
     onClick: (session: ApolloSessionModel) => {
       session.toggleLocked()

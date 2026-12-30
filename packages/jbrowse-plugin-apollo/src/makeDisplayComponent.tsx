@@ -92,7 +92,7 @@ const ResizeHandle = ({
     // TODO: a11y
     // eslint-disable-next-line jsx-a11y-x/click-events-have-key-events, jsx-a11y-x/no-static-element-interactions
     <div
-      onMouseDown={(event: React.MouseEvent) => {
+      onPointerDown={(event: React.PointerEvent) => {
         event.stopPropagation()
         const controller = new AbortController()
         const { signal } = controller

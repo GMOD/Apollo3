@@ -85,7 +85,10 @@ describe('CDS boundary extension', () => {
         throw new Error('No CDS layout row')
       }
       const y = row * display.apolloRowHeight + display.apolloRowHeight / 2
-      cy.get('[data-testid="overlayCanvas"]').trigger('mousedown', x - 1, y, {
+      cy.get('[data-testid="overlayCanvas"]').trigger('pointerdown', x - 1, y, {
+        eventConstructor: 'PointerEvent',
+        pointerId: 1,
+        isPrimary: true,
         force: true,
         button: 0,
         buttons: 1,
